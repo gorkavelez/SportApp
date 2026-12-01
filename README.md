@@ -7,9 +7,31 @@ Agenda de entrenamiento diaria. Cada día muestra la sesión que toca (fuerza, c
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La app: calendario, detalle del día e historial. HTML, CSS y JavaScript sin dependencias. |
-| `data/plan.json` | El plan como datos: fecha de inicio, semanas A/B, fases, horario, sesiones, ejercicios por fase, festivos y semana de descarga. |
+| `data/plan.json` | El plan que lee la app. **No se edita a mano**: lo genera el motor. |
+| `contexto/contexto.json` | Lo que cambia de una persona a otra: perfil y nivel, fecha de inicio, turnos de las semanas A y B, viernes de tarde, material, semanas de descarga y festivos locales. |
+| `motor/biblioteca.json` | El conocimiento del plan: fases, sesiones y ejercicios con sus series, repeticiones y cargas por fase, y qué usar si falta algún material. |
+| `motor/generar.js` | El motor: combina contexto y biblioteca y escribe `data/plan.json`. |
+| `test/` | Pruebas del motor. |
 
-El plan está separado de la interfaz a propósito: el siguiente paso es un motor que genere `data/plan.json` a partir de un contexto (perfil, horario, material, fecha de inicio).
+## Generar el plan
+
+Requiere Node.js 18 o superior (sin dependencias).
+
+```bash
+# 1. Edita contexto/contexto.json
+# 2. Genera el plan
+npm run generar        # o: node motor/generar.js --contexto otro.json --salida data/plan.json
+# 3. Comprueba que todo sigue bien
+npm test
+```
+
+Qué decide el motor:
+
+- **Fases**: su duración depende de `perfil.nivel` (`sedentario`: F1 2 semanas, F2 3, F3 3; `activo`: 1, 2 y 3). F4 sigue hasta el final.
+- **Franja para entrenar**: si ese día trabaja de tarde, entrena por la mañana, y al revés. Sábado, domingo y los días `libre` son "todo el día".
+- **Material**: las cargas se recortan al peso de las mancuernas disponible. Sin kettlebell, la sentadilla goblet y el farmer carry pasan a mancuernas; sin gomas, el remo con goma, el face pull y el pallof press se sustituyen por ejercicios con mancuernas o de suelo.
+- **Festivos**: calcula los nacionales de España (con Viernes Santo) del año de inicio y el siguiente. Los autonómicos o locales se añaden en `festivosExtra`.
+- **Descargas y viernes de tarde**: se copian del contexto y se validan (lunes y viernes, respectivamente).
 
 ## Plan actual
 
@@ -18,12 +40,12 @@ El plan está separado de la interfaz a propósito: el siguiente paso es un moto
 - Semana de descarga: 21-27/12/2026.
 - Material: mancuernas regulables 2-10 kg, gomas de resistencia y kettlebell de 12 kg.
 
-## Cómo usarla
+## Cómo usar la app
 
 La app lee `data/plan.json` con `fetch`, así que hay que abrirla desde un servidor web (no haciendo doble clic en el archivo):
 
 ```bash
-python3 -m http.server 8000
+npm start              # o: python3 -m http.server 8000
 # y abre http://localhost:8000
 ```
 
@@ -36,5 +58,5 @@ También funciona tal cual en GitHub Pages si se activa para este repositorio.
 
 ## Próximos pasos
 
-1. Motor que genere el plan a partir de un contexto.
-2. Resumen semanal/mensual más completo (posible integración con Strava).
+1. Resumen semanal/mensual más completo (posible integración con Strava).
+2. Ajustar el plan según el progreso registrado (repetir fase, adelantar descarga).

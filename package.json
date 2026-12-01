@@ -1,0 +1,11 @@
+{
+  "name": "sportapp",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Agenda de entrenamiento diaria con plan generado a partir de un contexto",
+  "scripts": {
+    "generar": "node motor/generar.js",
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  }
+}
