@@ -1,6 +1,6 @@
 # SportApp
 
-**👉 Abrir la app: [gorkavelez.github.io/SportApp](https://gorkavelez.github.io/SportApp/)**
+**👉 Abrir la app: [gorkavelez.github.io/SportApp](https://gorkavelez.github.io/SportApp/)** · también en Netlify: [sportapp-k6m9.netlify.app](https://sportapp-k6m9.netlify.app)
 
 Agenda de entrenamiento diaria pensada para el móvil. Cada día muestra la sesión que toca (fuerza, cardio o descanso), si conviene entrenar por la mañana o por la tarde según el turno de trabajo, y los ejercicios con series, repeticiones y carga de la fase. Se marcan los ejercicios y la sesión como completados, y la sección **Historial** resume lo hecho por semana, mes, fase y ejercicio.
 
@@ -61,6 +61,12 @@ Pasos (una sola vez):
 
 Ten en cuenta que la web de GitHub Pages es pública: cualquiera con el enlace puede ver el plan de ejercicios (no hay datos personales en él). El progreso **no** se publica: se queda en el móvil de quien la usa.
 
+### También en Netlify
+
+La app está publicada además en [sportapp-k6m9.netlify.app](https://sportapp-k6m9.netlify.app). El sitio de Netlify está enlazado a este repositorio y se publica solo con cada cambio en `main`, usando `netlify.toml` (sin paso de compilación).
+
+El progreso se guarda por dirección web: lo marcado en la versión de GitHub Pages no aparece en la de Netlify y al revés. Conviene usar siempre la misma, o pasar el progreso con *Exportar progreso* / *Importar progreso*.
+
 ### Instalarla en el móvil como una app
 
 - **iPhone (Safari)**: abre la web → botón Compartir → *Añadir a pantalla de inicio*.
@@ -93,6 +99,7 @@ La versión publicada en claude.ai sí sincroniza entre dispositivos, porque usa
 | `test/` | Pruebas del motor (`npm test`). |
 | `.github/workflows/pruebas.yml` | Pasa las pruebas en cada cambio y avisa si `data/plan.json` no está al día. |
 | `.github/workflows/publicar.yml` | Publica la app en GitHub Pages. |
+| `netlify.toml` | Configuración de la publicación en Netlify. |
 
 ## Próximos pasos
 
