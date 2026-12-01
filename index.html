@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agenda de entreno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Layout: agenda de nevera hecha app. Móvil: el día primero, debajo el mes. Escritorio: mes a la izquierda, día a la derecha. */
+:root{
+  --bg:#eef2ee; --surface:#ffffff; --surface-2:#f6f8f5; --ink:#18221d; --muted:#5a6860; --line:#d9e0da;
+  --accent:#1d6b57; --accent-ink:#ffffff;
+  --fuerza:#2e7a4c; --fuerza-soft:#e2f0e6; --cardio:#a8761c; --cardio-soft:#f6ecd8; --descanso:#7f8a84; --descanso-soft:#eceeec;
+  --festivo:#b4432f; --done:#2e7a4c;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111714; --surface:#19211d; --surface-2:#1f2823; --ink:#e5ece7; --muted:#99a8a0; --line:#2b3631;
+  --accent:#5cc3a2; --accent-ink:#0d1512;
+  --fuerza:#62c08a; --fuerza-soft:#1f3328; --cardio:#e0b25a; --cardio-soft:#33291a; --descanso:#87928c; --descanso-soft:#252c28;
+  --festivo:#ec7a63; --done:#62c08a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111714; --surface:#19211d; --surface-2:#1f2823; --ink:#e5ece7; --muted:#99a8a0; --line:#2b3631;
+  --accent:#5cc3a2; --accent-ink:#0d1512;
+  --fuerza:#62c08a; --fuerza-soft:#1f3328; --cardio:#e0b25a; --cardio-soft:#33291a; --descanso:#87928c; --descanso-soft:#252c28;
+  --festivo:#ec7a63; --done:#62c08a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+header.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--f-display);font-weight:700;font-size:2rem;letter-spacing:.01em;margin:0;line-height:1}
+h1 small{display:block;font-family:var(--f-body);font-weight:500;font-size:.8rem;color:var(--muted);letter-spacing:0;margin-top:6px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible,.cell:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.layout{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:880px){.layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.detail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}}
+@media (max-width:879px){.detail{order:-1}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+
+/* Mes */
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.monthbar h2{font-family:var(--f-display);font-weight:600;font-size:1.6rem;margin:0;text-transform:capitalize}
+.monthbar .nav{display:flex;gap:6px}
+.monthbar .nav .btn{padding:6px 12px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:center;padding-bottom:4px}
+.cell{all:unset;box-sizing:border-box;cursor:pointer;min-height:64px;border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;background:var(--surface-2);border:2px solid transparent;position:relative;min-width:0}
+.cell.out{opacity:.38}
+.cell .num{font-family:var(--f-display);font-weight:600;font-size:1.05rem;line-height:1;font-variant-numeric:tabular-nums}
+.cell .sm{display:none}
+.cell .tag{font-size:.68rem;font-weight:600;line-height:1.15;border-radius:5px;padding:2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-fuerza .tag{background:var(--fuerza-soft);color:var(--fuerza)}
+.t-cardio .tag{background:var(--cardio-soft);color:var(--cardio)}
+.t-descanso .tag{background:var(--descanso-soft);color:var(--descanso)}
+.cell.today{border-color:var(--accent)}
+.cell.sel{background:var(--surface);box-shadow:0 0 0 2px var(--ink) inset}
+.cell .mark{position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700}
+.cell.done .mark{background:var(--done);color:var(--surface)}
+.cell.part .mark{border:2px solid var(--done)}
+.cell .fest{position:absolute;bottom:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--festivo)}
+@media (max-width:520px){.cell .lg{display:none}.cell .sm{display:inline}.cell{min-height:54px;padding:4px}.cell .tag{font-size:.6rem;padding:1px 3px}.cell .mark{width:13px;height:13px;font-size:8px;top:3px;right:3px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.78rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* Resumen semana */
+.week{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.week h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.weekrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pips{display:flex;gap:5px}
+.pip{width:22px;height:22px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);font-size:.62rem;font-weight:600;color:var(--muted);display:grid;place-items:center}
+.pip.done{background:var(--done);border-color:var(--done);color:var(--surface)}
+.pip.rest{border-style:dashed}
+.weektxt{font-size:.9rem}
+.weektxt b{font-family:var(--f-display);font-size:1.3rem;font-variant-numeric:tabular-nums}
+
+/* Detalle día */
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.date{font-family:var(--f-display);font-weight:700;font-size:1.9rem;line-height:1;text-transform:capitalize;margin:0}
+.datesub{color:var(--muted);font-size:.85rem;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.chip{font-size:.75rem;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.chip.franja{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.note{font-size:.85rem;border-radius:10px;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line);background:var(--surface-2)}
+.note.fest{border-color:var(--festivo);color:var(--ink)}
+.note.fest b{color:var(--festivo)}
+.sess{border-left:5px solid var(--descanso);padding:2px 0 2px 12px;margin-bottom:12px}
+.sess.t-fuerza{border-color:var(--fuerza)} .sess.t-cardio{border-color:var(--cardio)}
+.sess h3{font-family:var(--f-display);font-weight:700;font-size:1.5rem;margin:0;line-height:1.1}
+.sess p{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+.pauta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.pauta div{background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.pauta dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.pauta dd{margin:0;font-family:var(--f-display);font-weight:600;font-size:1.25rem;font-variant-numeric:tabular-nums}
+ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.item{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.item label{display:flex;gap:12px;align-items:center;padding:10px 12px;cursor:pointer}
+.item input{position:absolute;opacity:0;width:1px;height:1px}
+.item .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:transparent}
+.item input:checked + .box{background:var(--done);border-color:var(--done);color:var(--surface)}
+.item input:focus-visible + .box{outline:3px solid var(--accent);outline-offset:2px}
+.item .txt{flex:1;min-width:0}
+.item .nm{font-weight:600}
+.item.ok .nm{text-decoration:line-through;color:var(--muted)}
+.item .ds{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.item details{padding:0 12px 10px 48px;font-size:.84rem;color:var(--muted)}
+.item summary{cursor:pointer;font-weight:500;color:var(--accent);list-style:none;width:max-content}
+.item summary::-webkit-details-marker{display:none}
+.item details p{margin:6px 0 0}
+.complete{margin-top:14px;width:100%;padding:14px;font-size:1rem;border-radius:12px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.complete.is-done{background:var(--surface);color:var(--done);border-color:var(--done)}
+.note.foco{margin:14px 0 0}
+.vt{margin-top:12px;font-size:.84rem;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.vt input{width:18px;height:18px;accent-color:var(--accent)}
+.histhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.histhead h2{font-family:var(--f-display);font-weight:600;font-size:1.6rem;margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.segbtn{font:inherit;font-weight:600;font-size:.85rem;border:0;background:var(--surface);color:var(--muted);padding:7px 14px;cursor:pointer}
+.segbtn+.segbtn{border-left:1px solid var(--line)}
+.segbtn[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.segbtn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.tile{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}
+.tile dt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.tile dd{margin:2px 0 0;font-family:var(--f-display);font-weight:700;font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile dd small{font-family:var(--f-body);font-size:.8rem;font-weight:500;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.tabla{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.tabla th{text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tabla td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tabla td.per{white-space:normal;font-weight:600;min-width:120px}
+@media (max-width:520px){.tabla td,.tabla th{padding:7px 4px}.tabla{font-size:.82rem}}
+.tabla td.per small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.bar{display:flex;align-items:center;gap:6px;min-width:84px}
+.bar span{flex:1;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;display:block}
+.bar i{display:block;height:100%;background:var(--done);border-radius:4px}
+.sub{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px;font-weight:600}
+.porej{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px;font-size:.86rem}
+.porej div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);min-width:0}
+.porej b{font-variant-numeric:tabular-nums}
+@media (max-width:520px){.tile dd{font-size:1.5rem}.tiles{gap:6px}.tile{padding:8px}}
+.foot{font-size:.78rem;color:var(--muted);max-width:70ch}
+.empty{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.cell,.btn,.item .box{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Agenda de entreno<small>Plan de 12 semanas desde el 7/09/2026 · semanas A y B alternas</small></h1>
+    <button class="btn" id="btn-hoy" type="button">Ir a hoy</button>
+  </header>
+
+  <div class="layout">
+    <section class="panel" aria-label="Calendario">
+      <div class="monthbar">
+        <h2 id="mes"></h2>
+        <div class="nav">
+          <button class="btn" id="prev" type="button" aria-label="Mes anterior">‹</button>
+          <button class="btn" id="next" type="button" aria-label="Mes siguiente">›</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i style="background:var(--fuerza)"></i>Fuerza</span>
+        <span><i style="background:var(--cardio)"></i>Caminata / cardio</span>
+        <span><i style="background:var(--descanso)"></i>Descanso</span>
+        <span><i style="background:var(--festivo);border-radius:50%"></i>Festivo</span>
+        <span><i style="background:var(--done);border-radius:50%"></i>Completada</span>
+      </div>
+      <div class="week" id="week"></div>
+    </section>
+
+    <section class="panel detail" id="detail" aria-live="polite"></section>
+  </div>
+
+  <section class="panel" id="historial" aria-labelledby="h-hist">
+    <div class="histhead">
+      <h2 id="h-hist">Historial</h2>
+      <div class="seg" role="group" aria-label="Agrupar por">
+        <button type="button" class="segbtn" id="g-semana" data-g="semana">Semana</button>
+        <button type="button" class="segbtn" id="g-mes" data-g="mes">Mes</button>
+        <button type="button" class="segbtn" id="g-fase" data-g="fase">Fase</button>
+      </div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="tablewrap"><table class="tabla" id="tabla"></table></div>
+    <h3 class="sub">Veces que has hecho cada ejercicio</h3>
+    <div class="porej" id="porej"></div>
+  </section>
+
+  <p class="foot" id="sync">Conectando con el almacenamiento…</p>
+</div>
+
+<!-- El plan vive en data/plan.json: el paso 2 (motor de plan) lo generará. -->
+
+<script>
+(async function(){
+  let PLAN;
+  try{ PLAN = await (await fetch('data/plan.json', {cache:'no-cache'})).json(); }
+  catch(e){ document.querySelector('.wrap').insertAdjacentHTML('afterbegin','<p class="note fest"><b>No se ha podido cargar el plan (data/plan.json).</b> Abre la app desde un servidor web, no como archivo suelto. Mira el README.</p>'); return; }
+  const STORE_KEY = 'sportapp-progreso-v1';
+  const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  // ---------- almacenamiento ----------
+  function cargar(){
+    try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)); if(s && s.dias) return s; }catch(e){}
+    return {dias:{}, viernesTarde:[]};
+  }
+  let estado = cargar();
+  function guardar(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(estado)); }catch(e){} }
+
+  // ---------- almacenamiento en la nube (db del artifact) ----------
+  let db = null, enNube = false;
+  const colas = {};
+  function setSync(t){ const el = document.getElementById('sync'); if(el) el.textContent = t; }
+  function escribir(path, body){
+    if(!db) return;
+    colas[path] = (colas[path] || Promise.resolve())
+      .then(() => db.doc(path).set(body))
+      .catch(e => setSync('No se ha podido guardar en la nube ('+(e && e.code || 'error')+'). Lo marcado sigue en este navegador.'));
+  }
+  function cuerpoDia(k){
+    const info = infoDia(desde(k)), p = estado.dias[k];
+    return {fecha:k, hechos:p.hechos, completada:!!p.completada,
+      sesion: info.antes ? '' : info.ses.nombre, tipo: info.antes ? '' : info.ses.tipo,
+      fase: info.antes ? '' : info.fase.id, semana: info.antes ? 0 : info.semana,
+      ejerciciosPlan: info.antes ? 0 : info.items.length,
+      ejerciciosHechos: info.antes ? [] : info.items.filter(i => p.hechos.includes(i.id)).map(i => i.nombre),
+      actualizado: new Date().toISOString()};
+  }
+  function guardarDia(k, pr){ estado.dias[k] = pr; guardar(); escribir('dias/'+k, cuerpoDia(k)); }
+  function guardarViernes(){ guardar(); escribir('ajustes/viernes', {fechas: estado.viernesTarde}); }
+
+  async function conectar(){
+    try{ db = window.claude && window.claude.use ? await window.claude.use('db') : null; }catch(e){ db = null; }
+    if(!db){ setSync('Tu progreso se guarda en este navegador y este dispositivo (la copia en la nube solo funciona dentro de claude.ai).'); return; }
+    const timer = setTimeout(() => { if(!enNube) setSync('La nube tarda en responder. Lo que marques se guarda en este navegador y se subirá al conectar.'); }, 10000);
+    let primera = true;
+    db.collection('dias').onSnapshot(snap => {
+      clearTimeout(timer); enNube = true;
+      const remoto = {};
+      snap.docs.forEach(d => { const v = d.data(); if(v && v.fecha) remoto[v.fecha] = {hechos: Array.isArray(v.hechos) ? v.hechos : [], completada: !!v.completada}; });
+      if(primera){
+        primera = false;
+        Object.keys(estado.dias).forEach(k => { if(!remoto[k]){ remoto[k] = estado.dias[k]; escribir('dias/'+k, cuerpoDia(k)); } });
+      } else {
+        Object.keys(estado.dias).forEach(k => { if(!remoto[k] && colas['dias/'+k]) remoto[k] = estado.dias[k]; });
+      }
+      estado.dias = remoto; guardar(); render();
+      setSync('Progreso guardado en la nube. Lo verás igual desde cualquier dispositivo con tu cuenta.');
+    }, e => { clearTimeout(timer); setSync('No se ha podido leer la nube ('+(e && e.code || 'error')+'). Se usa lo guardado en este navegador.'); });
+    let primeraV = true;
+    db.doc('ajustes/viernes').onSnapshot(s => {
+      const v = s.exists ? s.data() : null;
+      if(v && Array.isArray(v.fechas)) estado.viernesTarde = [...v.fechas];
+      else if(primeraV && estado.viernesTarde.length) escribir('ajustes/viernes', {fechas: estado.viernesTarde});
+      primeraV = false; guardar(); render();
+    }, () => {});
+  }
+
+  // ---------- fechas ----------
+  const pad = n => String(n).padStart(2,'0');
+  const clave = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const desde = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y,m-1,d); };
+  const difDias = (a,b) => Math.round((a-b)/864e5);
+  const sumar = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+  const INICIO = desde(PLAN.inicio);
+  const hoy = new Date(); const HOY = clave(hoy);
+
+  // ---------- motor: qué toca un día ----------
+  function viernesTarde(k){ return PLAN.viernesTarde.includes(k) || estado.viernesTarde.includes(k); }
+  function infoDia(d){
+    const k = clave(d), dow = d.getDay(), n = difDias(d, INICIO);
+    if(n < 0) return {k, antes:true, festivo:PLAN.festivos[k]};
+    const semana = Math.floor(n/7)+1;
+    const otro = PLAN.tipoSemanaInicio === 'A' ? 'B' : 'A';
+    const tipoSemana = semana % 2 === 1 ? PLAN.tipoSemanaInicio : otro;
+    const lunes = clave(sumar(d, -((dow+6)%7)));
+    const descarga = PLAN.descarga.lunes.includes(lunes);
+    const fase = PLAN.fases.find(f => semana >= f.desdeSemana && (f.hastaSemana == null || semana <= f.hastaSemana));
+    const sid = PLAN.plantilla[dow];
+    const ses = PLAN.sesiones[sid];
+    let franja = PLAN.horario[tipoSemana][dow];
+    const vt = dow === 5 && viernesTarde(k);
+    if(vt) franja = 'mañana';
+    const turno = vt ? '15-20 h' : (PLAN.turnos[tipoSemana][dow] || null);
+    const items = [];
+    ses.items.forEach(it => {
+      let f = it.fases[fase.id];
+      if(!f) return;
+      if(f.par && semana % 2 === 0) f = Object.assign({}, f, f.par);
+      const nombre = f.nombre || it.nombre, como = f.como || it.como;
+      let dosis, carga = f.c || '';
+      if(ses.tipo === 'fuerza') dosis = (descarga ? PLAN.descarga.series : f.s) + ' × ' + f.r;
+      else dosis = f.d || '';
+      items.push({id:it.id, nombre, como, dosis, carga});
+    });
+    const series = descarga ? PLAN.descarga.series : fase.series;
+    let duracion = ses.duracion ? ses.duracion[fase.id] : (items[0] ? items[0].dosis : '—');
+    if(ses.tipo === 'descanso') duracion = '—';
+    if(descarga && ses.tipo === 'fuerza') duracion = PLAN.descarga.duracionFuerza;
+    return {k, dow, semana, tipoSemana, fase, descarga, sid, ses, franja, turno, vt, items, duracion,
+      rir: descarga ? PLAN.descarga.rir : fase.rir, series, festivo: PLAN.festivos[k]};
+  }
+
+  function progreso(k){ return estado.dias[k] || {hechos:[], completada:false}; }
+  function estadoDia(info){
+    if(info.antes) return '';
+    const p = progreso(info.k);
+    if(p.completada) return 'done';
+    if(p.hechos.length) return 'part';
+    return '';
+  }
+
+  // ---------- render ----------
+  let sel = hoy < INICIO ? INICIO : hoy;
+  let vista = new Date(sel.getFullYear(), sel.getMonth(), 1);
+  const $ = id => document.getElementById(id);
+
+  function renderMes(){
+    $('mes').textContent = MESES[vista.getMonth()] + ' ' + vista.getFullYear();
+    const g = $('grid'); g.innerHTML = '';
+    ['L','M','X','J','V','S','D'].forEach(x => { const e = document.createElement('div'); e.className='dow'; e.textContent=x; g.appendChild(e); });
+    const primero = sumar(vista, -((vista.getDay()+6)%7));
+    const selK = clave(sel);
+    for(let i=0;i<42;i++){
+      const d = sumar(primero, i);
+      if(i>=35 && d.getMonth() !== vista.getMonth()) break;
+      const info = infoDia(d);
+      const b = document.createElement('button');
+      b.type = 'button';
+      const st = estadoDia(info);
+      b.className = 'cell' + (info.antes ? '' : ' t-'+info.ses.tipo) + (d.getMonth()!==vista.getMonth()?' out':'') +
+        (info.k===HOY?' today':'') + (info.k===selK?' sel':'') + (st?' '+st:'');
+      b.innerHTML = '<span class="num">'+d.getDate()+'</span>' +
+        (info.antes ? '' : '<span class="tag"><span class="lg">'+info.ses.corto+'</span><span class="sm">'+info.ses.mini+'</span></span>') +
+        (st ? '<span class="mark" aria-hidden="true">'+(st==='done'?'✓':'')+'</span>' : '') +
+        (info.festivo ? '<span class="fest" aria-hidden="true"></span>' : '');
+      b.setAttribute('aria-label', DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()] +
+        (info.antes?'':', '+info.ses.nombre) + (st==='done'?', completada':st==='part'?', empezada':'') + (info.festivo?', festivo':''));
+      b.addEventListener('click', () => { sel = d; if(d.getMonth()!==vista.getMonth()) vista = new Date(d.getFullYear(), d.getMonth(), 1); render(); });
+      g.appendChild(b);
+    }
+  }
+
+  function renderSemana(){
+    const lunes = sumar(sel, -((sel.getDay()+6)%7));
+    let total = 0, hechas = 0, pips = '';
+    for(let i=0;i<7;i++){
+      const d = sumar(lunes,i), info = infoDia(d);
+      const letra = ['L','M','X','J','V','S','D'][i];
+      if(info.antes){ pips += '<span class="pip rest" title="Antes del plan">'+letra+'</span>'; continue; }
+      const descanso = info.ses.tipo === 'descanso';
+      const done = progreso(info.k).completada;
+      if(!descanso){ total++; if(done) hechas++; }
+      pips += '<span class="pip'+(done?' done':'')+(descanso?' rest':'')+'" title="'+info.ses.nombre+'">'+letra+'</span>';
+    }
+    $('week').innerHTML = '<h3>Semana del '+lunes.getDate()+' de '+MESES[lunes.getMonth()]+'</h3>' +
+      '<div class="weekrow"><div class="pips">'+pips+'</div>' +
+      (total ? '<div class="weektxt"><b>'+hechas+'</b> de '+total+' sesiones completadas</div>' : '<div class="weektxt empty">El plan aún no ha empezado</div>') + '</div>';
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+  function renderDetalle(){
+    const info = infoDia(sel), d = sel, el = $('detail');
+    const titulo = '<div class="dhead"><div><p class="date">'+DIAS[d.getDay()]+' '+d.getDate()+'</p><div class="datesub">'+MESES[d.getMonth()]+' '+d.getFullYear()+(info.k===HOY?' · hoy':'')+'</div></div></div>';
+    if(info.antes){
+      el.innerHTML = titulo + '<p class="empty" style="margin-top:16px">El plan empieza el lunes 7 de septiembre de 2026.</p>';
+      return;
+    }
+    const p = progreso(info.k);
+    const chips = [
+      '<span class="chip franja">'+(info.franja==='todo el día'?'Libre todo el día':'Entrena por la '+info.franja)+'</span>',
+      info.turno ? '<span class="chip">Turno '+info.turno+'</span>' : '',
+      '<span class="chip">Semana '+info.semana+' · tipo '+info.tipoSemana+'</span>',
+      '<span class="chip">'+info.fase.id+' · '+info.fase.nombre+'</span>',
+      info.descarga ? '<span class="chip">Semana de descarga</span>' : ''
+    ].join('');
+    let notas = '';
+    if(info.festivo) notas += '<p class="note fest"><b>Festivo: '+esc(info.festivo)+'.</b> Si libras todo el día, haz la sesión a la hora que mejor te venga.</p>';
+    if(info.descarga) notas += '<p class="note">'+esc(PLAN.descarga.nota)+'</p>';
+    if(info.vt) notas += '<p class="note">Hoy trabajas de 15 a 20 h: haz la caminata por la mañana.</p>';
+    let pauta = '';
+    if(info.ses.tipo === 'fuerza'){
+      pauta = '<dl class="pauta"><div><dt>Series</dt><dd>'+info.series+'</dd></div><div><dt>RIR</dt><dd>'+info.rir+'</dd></div><div><dt>Duración</dt><dd>'+info.duracion+'</dd></div></dl>';
+    }
+    const items = info.items.map(it => {
+      const ok = p.hechos.includes(it.id);
+      return '<li class="item'+(ok?' ok':'')+'"><label><input type="checkbox" id="ck-'+it.id+'" data-id="'+it.id+'"'+(ok?' checked':'')+'><span class="box" aria-hidden="true">✓</span>' +
+        '<span class="txt"><span class="nm">'+esc(it.nombre)+'</span><br><span class="ds">'+esc(it.dosis)+(it.carga?' · '+esc(it.carga):'')+'</span></span></label>' +
+        (it.como ? '<details><summary>Cómo hacerlo</summary><p>'+esc(it.como)+'</p></details>' : '') + '</li>';
+    }).join('');
+    const descanso = info.ses.tipo === 'descanso';
+    el.innerHTML = titulo + '<div class="chips">'+chips+'</div>' + notas +
+      '<div class="sess t-'+info.ses.tipo+'"><h3>'+esc(info.ses.nombre)+'</h3><p>'+esc(info.ses.resumen)+'</p></div>' +
+      pauta + (info.items.length ? '<ul class="items">'+items+'</ul>' : '<p class="empty">Descanso completo. Nada que marcar hoy.</p>') + '<p class="note foco"><b>Foco de la fase:</b> '+esc(info.fase.foco)+'<br><b>Hábito:</b> '+esc(info.fase.habito)+'</p>' +
+      '<button type="button" id="btn-completa" class="btn complete'+(p.completada?' is-done':'')+'">'+
+        (p.completada ? '✓ Sesión completada · deshacer' : (descanso ? 'Marcar día completado' : 'Sesión completada'))+'</button>' +
+      (d.getDay()===5 && !PLAN.viernesTarde.includes(info.k) ? '<label class="vt"><input type="checkbox" id="vt"'+(info.vt?' checked':'')+'> Este viernes trabajo de tarde (15-20 h)</label>' : '');
+
+    el.querySelectorAll('input[data-id]').forEach(cb => cb.addEventListener('change', () => {
+      const pr = {hechos:[...p.hechos], completada:p.completada};
+      const id = cb.dataset.id;
+      pr.hechos = cb.checked ? [...new Set([...pr.hechos, id])] : pr.hechos.filter(x => x!==id);
+      if(!descanso && pr.hechos.length === info.items.length) pr.completada = true;
+      if(!cb.checked) pr.completada = false;
+      guardarDia(info.k, pr); render();
+    }));
+    $('btn-completa').addEventListener('click', () => {
+      const pr = {hechos:[...p.hechos], completada:!p.completada};
+      if(pr.completada) pr.hechos = info.items.map(i => i.id);
+      guardarDia(info.k, pr); render();
+    });
+    const vt = $('vt');
+    if(vt) vt.addEventListener('change', () => {
+      estado.viernesTarde = vt.checked ? [...new Set([...estado.viernesTarde, info.k])] : estado.viernesTarde.filter(x => x!==info.k);
+      guardarViernes(); render();
+    });
+  }
+
+  // ---------- historial ----------
+  let agrupar = 'semana';
+  try{ agrupar = localStorage.getItem('sportapp-agrupar') || 'semana'; }catch(e){}
+  function renderHistorial(){
+    document.querySelectorAll('.segbtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === agrupar)));
+    const grupos = new Map(), porEj = new Map();
+    let sesPlan = 0, sesHechas = 0, ejPlan = 0, ejHechos = 0;
+    const fin = hoy < INICIO ? null : hoy;
+    if(fin) for(let d = new Date(INICIO); clave(d) <= HOY; d = sumar(d,1)){
+      const info = infoDia(d); if(info.antes) continue;
+      const p = progreso(info.k);
+      const hechos = info.items.filter(i => p.hechos.includes(i.id));
+      hechos.forEach(i => porEj.set(i.nombre, (porEj.get(i.nombre)||0)+1));
+      if(info.ses.tipo === 'descanso') continue;
+      let key, label, sub = '';
+      if(agrupar === 'semana'){ const l = sumar(d, -((d.getDay()+6)%7)); key = info.semana; label = 'Semana '+info.semana; sub = l.getDate()+' '+MESES[l.getMonth()].slice(0,3)+' · tipo '+info.tipoSemana+' · '+info.fase.id; }
+      else if(agrupar === 'mes'){ key = d.getFullYear()*100+d.getMonth(); label = MESES[d.getMonth()][0].toUpperCase()+MESES[d.getMonth()].slice(1)+' '+d.getFullYear(); }
+      else { key = info.fase.id; label = info.fase.id+' · '+info.fase.nombre; }
+      if(!grupos.has(key)) grupos.set(key, {label, sub, sp:0, sh:0, ep:0, eh:0});
+      const g = grupos.get(key);
+      g.sp++; g.ep += info.items.length; g.eh += hechos.length;
+      if(p.completada) g.sh++;
+      sesPlan++; ejPlan += info.items.length; ejHechos += hechos.length; if(p.completada) sesHechas++;
+    }
+    const pct = (a,b) => b ? Math.round(100*a/b) : 0;
+    $('tiles').innerHTML =
+      '<dl class="tile"><dt>Sesiones</dt><dd>'+sesHechas+' <small>de '+sesPlan+'</small></dd></dl>' +
+      '<dl class="tile"><dt>Ejercicios</dt><dd>'+ejHechos+' <small>de '+ejPlan+'</small></dd></dl>' +
+      '<dl class="tile"><dt>Hecho</dt><dd>'+pct(sesHechas,sesPlan)+' <small>%</small></dd></dl>';
+    const filas = [...grupos.values()].reverse().map(g =>
+      '<tr><td class="per">'+esc(g.label)+(g.sub?'<small>'+esc(g.sub)+'</small>':'')+'</td><td>'+g.sh+' / '+g.sp+'</td><td>'+g.eh+' / '+g.ep+'</td>' +
+      '<td><div class="bar"><span><i style="width:'+pct(g.sh,g.sp)+'%"></i></span>'+pct(g.sh,g.sp)+' %</div></td></tr>').join('');
+    $('tabla').innerHTML = '<thead><tr><th>'+({semana:'Semana',mes:'Mes',fase:'Fase'})[agrupar]+'</th><th>Sesiones</th><th>Ejercicios</th><th>Hecho</th></tr></thead><tbody>' +
+      (filas || '<tr><td colspan="4" class="empty">Aún no hay días del plan hasta hoy.</td></tr>') + '</tbody>';
+    const lista = [...porEj.entries()].sort((a,b) => b[1]-a[1]);
+    $('porej').innerHTML = lista.length ? lista.map(([n,c]) => '<div><span>'+esc(n)+'</span><b>'+c+'</b></div>').join('')
+      : '<p class="empty">Cuando marques ejercicios aparecerán aquí.</p>';
+  }
+  document.querySelectorAll('.segbtn').forEach(b => b.addEventListener('click', () => {
+    agrupar = b.dataset.g; try{ localStorage.setItem('sportapp-agrupar', agrupar); }catch(e){} renderHistorial();
+  }));
+
+  function render(){ renderMes(); renderSemana(); renderDetalle(); renderHistorial(); }
+
+  $('prev').addEventListener('click', () => { vista = new Date(vista.getFullYear(), vista.getMonth()-1, 1); renderMes(); });
+  $('next').addEventListener('click', () => { vista = new Date(vista.getFullYear(), vista.getMonth()+1, 1); renderMes(); });
+  $('btn-hoy').addEventListener('click', () => { sel = new Date(); vista = new Date(sel.getFullYear(), sel.getMonth(), 1); render(); });
+
+  render();
+  conectar();
+})();
+</script>
+
+</body>
+</html>
