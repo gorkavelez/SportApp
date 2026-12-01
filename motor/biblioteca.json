@@ -1,0 +1,100 @@
+{
+  "_comentario": "Conocimiento del plan: fases, sesiones y ejercicios. El motor lo combina con contexto/contexto.json. {kg} = rango de mancuernas recortado al material disponible; {kb} = peso del kettlebell. 'requiere' = material necesario; 'siNo' = qué usar si falta (null = quitar el ejercicio).",
+  "fases": [
+    {"id":"F1","nombre":"Adaptación","semanas":{"sedentario":2,"activo":1},"series":"2","reps":"10-12","rir":"3-4","kg":[2,4],
+     "foco":"Aprender la técnica y no fallar ninguna sesión programada.","habito":"Trabaja un solo hábito: verdura en comida y cena, o beber más agua."},
+    {"id":"F2","nombre":"Consolidación","semanas":{"sedentario":3,"activo":2},"series":"3","reps":"10-12","rir":"3","kg":[4,8],
+     "foco":"Constancia y primeras subidas de carga. Sube peso cuando la última serie salga con RIR 3 o más.","habito":"Déficit moderado (300-500 kcal/día) y proteína en cada comida principal."},
+    {"id":"F3","nombre":"Progresión","semanas":{"sedentario":3,"activo":3},"series":"3","reps":"8-10","rir":"2","kg":[6,10],
+     "foco":"Cargas progresivas: esfuerzo real pero controlado.","habito":"Revisa peso, cintura, ropa y energía. Sueño de 7-8 h como hábito activo."},
+    {"id":"F4","nombre":"Consolidación y extensión","semanas":null,"series":"3-4","reps":"8-10","rir":"1-2","kg":[8,10],
+     "foco":"Autonomía: ajusta la sesión según cómo llegues al día.","habito":"Mantén 3-4 hábitos: verdura, proteína, agua y sueño."}
+  ],
+  "descarga": {"series":"2","rir":"3","duracionFuerza":"30 min","nota":"Semana de descarga: volumen reducido un 40-50 %."},
+  "plantilla": {"1":"fuerzaA","2":"cardio1","3":"cardio2","4":"fuerzaB","5":"caminataSuave","6":"cardioLargo","0":"descanso"},
+  "sesiones": {
+    "fuerzaA": {"nombre":"Fuerza A","tipo":"fuerza","corto":"Fuerza A","mini":"FA",
+      "duracion":{"F1":"35 min","F2":"40 min","F3":"40-45 min","F4":"45 min"},
+      "resumen":"Pierna y global. 5 min de calentamiento, circuito en este orden y 3-5 min de estiramiento suave.",
+      "items":[
+        {"id":"goblet","nombre":"Sentadilla goblet","como":"Sujeta el peso pegado al pecho, baja como si te sentaras, rodillas siguiendo la punta del pie. Piernas y glúteo.",
+          "fases":{"F1":{"s":"2","r":"12","c":"mancuerna {kg}","kg":[2,4]},
+                   "F2":{"s":"3","r":"12","c":"kettlebell {kb} cuando la técnica sea sólida","requiere":["kettlebell"],"siNo":{"c":"mancuerna {kg}","kg":[4,6]}},
+                   "F3":{"s":"3","r":"10","c":"kettlebell {kb} o mancuerna {kg}","kg":[8,10],"requiere":["kettlebell"],"siNo":{"c":"mancuerna {kg}"}},
+                   "F4":{"s":"3-4","r":"8-10","c":"kettlebell {kb}, bajada en 3 s","requiere":["kettlebell"],"siNo":{"c":"mancuerna {kg}, bajada en 3 s","kg":[8,10]}}}},
+        {"id":"pmr","nombre":"Peso muerto rumano (mancuernas)","como":"Piernas casi rectas, cadera atrás, mancuernas pegadas a las piernas, espalda recta. Isquios y glúteo.",
+          "fases":{"F1":{"s":"2","r":"12","c":"{kg} por mano","kg":[2,4]},"F2":{"s":"3","r":"12","c":"{kg}","kg":[4,6]},"F3":{"s":"3","r":"10","c":"{kg}","kg":[6,8]},"F4":{"s":"3-4","r":"8-10","c":"{kg}","kg":[8,10]}}},
+        {"id":"zancada","nombre":"Zancada estática (alterna)","como":"Un pie delante y otro detrás, baja la rodilla de atrás hacia el suelo con el tronco recto y sube. Piernas y glúteo.",
+          "fases":{"F2":{"s":"2","r":"10 por pierna","c":"sin peso o mancuernas ligeras"},"F3":{"s":"3","r":"8-10 por pierna","c":"mancuernas {kg}","kg":[4,6]},"F4":{"s":"3-4","r":"8-10 por pierna","c":"mancuernas {kg}","kg":[6,8]}}},
+        {"id":"remogoma","nombre":"Remo con goma (de pie)","como":"Goma anclada a algo fijo. Tira hacia el abdomen juntando escápulas. Espalda.",
+          "requiere":["gomas"],
+          "siNo":{"nombre":"Remo inclinado con mancuernas","como":"Tronco inclinado y espalda recta, tira de las dos mancuernas hacia la cadera juntando escápulas. Espalda.",
+                  "fases":{"F1":{"s":"2","r":"12","c":"{kg}","kg":[2,4]},"F2":{"s":"3","r":"12","c":"{kg}","kg":[4,6]},"F3":{"s":"3","r":"10","c":"{kg}","kg":[6,8]},"F4":{"s":"3-4","r":"8-10","c":"{kg}","kg":[8,10]}}},
+          "fases":{"F1":{"s":"2","r":"12"},"F2":{"s":"3","r":"12","c":"goma más dura"},"F3":{"s":"3","r":"10"},"F4":{"s":"3-4","r":"8-10","c":"combínalo con remo a una mano con mancuerna"}}},
+        {"id":"puente","nombre":"Puente de glúteo","como":"Tumbada, empuja la cadera arriba apretando el glúteo. El peso va apoyado sobre la cadera.",
+          "fases":{"F1":{"s":"2","r":"15","c":"sin peso"},"F2":{"s":"3","r":"15","c":"sin peso o mancuerna ligera"},"F3":{"s":"3","r":"12","c":"mancuerna {kg}","kg":[4,6]},"F4":{"s":"3-4","r":"10-12","c":"mancuerna {kg}","kg":[6,8]}}},
+        {"id":"plancha","nombre":"Plancha frontal","como":"Cuerpo alineado, abdomen apretado. Core.",
+          "fases":{"F1":{"s":"2","r":"20-30 s"},"F2":{"s":"3","r":"30 s"},"F3":{"s":"3","r":"30-40 s"},"F4":{"s":"3-4","r":"40-45 s"}}}
+      ]},
+    "fuerzaB": {"nombre":"Fuerza B","tipo":"fuerza","corto":"Fuerza B","mini":"FB",
+      "duracion":{"F1":"35 min","F2":"40 min","F3":"40-45 min","F4":"45 min"},
+      "resumen":"Tren superior y core. 5 min de calentamiento, circuito en este orden y 3-5 min de estiramiento suave.",
+      "items":[
+        {"id":"pressh","nombre":"Press de hombro con mancuernas","como":"Sentada o de pie, empuja las mancuernas hacia arriba sin arquear la espalda. Hombro.",
+          "fases":{"F1":{"s":"2","r":"12","c":"{kg}","kg":[2,3]},"F2":{"s":"3","r":"12","c":"{kg}","kg":[3,5]},"F3":{"s":"3","r":"10","c":"{kg}","kg":[5,7]},"F4":{"s":"3-4","r":"8-10","c":"{kg}","kg":[6,8]}}},
+        {"id":"remo1","nombre":"Remo a una mano con mancuerna","como":"Apoyo en silla o banco. Tira del codo hacia atrás, espalda plana. Espalda y bíceps.",
+          "fases":{"F1":{"s":"2","r":"12 por lado","c":"{kg}","kg":[2,4]},"F2":{"s":"3","r":"12 por lado","c":"{kg}","kg":[4,6]},"F3":{"s":"3","r":"10 por lado","c":"{kg}","kg":[6,8]},"F4":{"s":"3-4","r":"8-10 por lado","c":"{kg}","kg":[8,10]}}},
+        {"id":"pressp","nombre":"Press de pecho con mancuernas","como":"Tumbada en el suelo o en banco, empuja las mancuernas hacia arriba y baja controlando. Pecho y tríceps.",
+          "fases":{"F1":{"s":"2","r":"12","c":"{kg}","kg":[2,4]},"F2":{"s":"3","r":"12","c":"{kg}","kg":[4,6]},"F3":{"s":"3","r":"10","c":"{kg}","kg":[6,8]},"F4":{"s":"3-4","r":"8-10","c":"{kg}","kg":[8,10]}}},
+        {"id":"facepull","nombre":"Remo alto / face pull con goma","como":"Goma anclada a la altura de la cara. Tira hacia la frente abriendo los codos. Hombro posterior y espalda alta.",
+          "requiere":["gomas"],
+          "siNo":{"nombre":"Pájaro con mancuernas","como":"Tronco inclinado, abre los brazos hacia los lados con los codos algo flexionados. Hombro posterior.",
+                  "fases":{"F1":{"s":"2","r":"12","c":"{kg}","kg":[2,2]},"F2":{"s":"3","r":"12","c":"{kg}","kg":[2,3]},"F3":{"s":"3","r":"10-12","c":"{kg}","kg":[2,4]},"F4":{"s":"3-4","r":"10-12","c":"{kg}","kg":[3,4]}}},
+          "fases":{"F1":{"s":"2","r":"12"},"F2":{"s":"3","r":"12"},"F3":{"s":"3","r":"10-12"},"F4":{"s":"3-4","r":"10-12","c":"goma más dura"}}},
+        {"id":"farmer","nombre":"Farmer carry","como":"Camina recta con el peso a los lados, abdomen firme. Core y agarre.",
+          "fases":{"F2":{"s":"2","r":"20-30 s","c":"kettlebell {kb}","requiere":["kettlebell"],"siNo":{"c":"mancuernas {kg} en cada mano","kg":[4,6]}},
+                   "F3":{"s":"3","r":"30-40 s","c":"kettlebell {kb}","requiere":["kettlebell"],"siNo":{"c":"mancuernas {kg} en cada mano","kg":[6,8]}},
+                   "F4":{"s":"3-4","r":"40-45 s","c":"kettlebell {kb}","requiere":["kettlebell"],"siNo":{"c":"mancuernas {kg} en cada mano","kg":[8,10]}}}},
+        {"id":"core","nombre":"Dead bug","como":"Boca arriba, brazo y pierna contraria bajan a la vez sin despegar la zona lumbar del suelo. Core profundo.",
+          "fases":{"F1":{"s":"2","r":"10 por lado"},"F2":{"s":"3","r":"10 por lado"},
+            "F3":{"s":"3","r":"10 por lado","nombre":"Dead bug → pallof press con goma","como":"Empieza con dead bug y ve introduciendo el pallof press: goma anclada al lateral, empuja hacia delante resistiendo la rotación del tronco.","requiere":["gomas"],"siNo":{"nombre":"Dead bug","como":null}},
+            "F4":{"s":"3-4","r":"10-12 por lado","nombre":"Pallof press con goma","como":"Goma anclada al lateral. Empuja hacia delante resistiendo la rotación del tronco. Core antirrotación.","requiere":["gomas"],"siNo":{"nombre":"Plancha lateral","r":"20-30 s por lado","como":"De lado, apoyada en el antebrazo, cadera alta y cuerpo alineado. Core lateral."}}}}
+      ]},
+    "cardio1": {"nombre":"Cardio 1","tipo":"cardio","corto":"Cardio 1","mini":"C1",
+      "resumen":"Caminata u otra actividad. Moderado: hablas en frases cortas.",
+      "items":[
+        {"id":"c1","como":"Caminata en tu ruta habitual.",
+          "fases":{"F1":{"nombre":"Caminata suave","d":"20 min","como":"Ritmo cómodo: puedes hablar sin ahogarte."},
+                   "F2":{"nombre":"Caminata moderada","d":"25-30 min"},
+                   "F3":{"nombre":"Caminata moderada","d":"30 min","par":{"nombre":"Caminata con intervalos","d":"30 min","como":"Alterna 2 min a ritmo normal y 1 min rápido, 5-6 veces. Sin aparatos: sube el ritmo en tu ruta habitual."}},
+                   "F4":{"nombre":"Cardio moderado","d":"30-35 min","como":"Varía la actividad: caminata, bici, baile..."}}}
+      ]},
+    "cardio2": {"nombre":"Cardio 2 + movilidad","tipo":"cardio","corto":"Cardio 2","mini":"C2",
+      "resumen":"Caminata u otra actividad y unos minutos de movilidad.",
+      "items":[
+        {"id":"c2","como":"Caminata en tu ruta habitual.",
+          "fases":{"F1":{"nombre":"Caminata suave","d":"20 min","como":"Ritmo cómodo: puedes hablar sin ahogarte."},"F2":{"nombre":"Caminata moderada","d":"25-30 min"},"F3":{"nombre":"Caminata moderada","d":"30 min"},"F4":{"nombre":"Cardio moderado","d":"30-35 min","como":"Bici, baile o lo que te apetezca."}}},
+        {"id":"mov","nombre":"Movilidad","como":"Círculos de cadera y hombros, gato-camello, estiramiento de isquios y de pecho. 30-45 s cada uno.",
+          "fases":{"F1":{"d":"5-10 min"},"F2":{"d":"5-10 min"},"F3":{"d":"5-10 min"},"F4":{"d":"5-10 min"}}}
+      ]},
+    "caminataSuave": {"nombre":"Cardio suave","tipo":"cardio","corto":"Suave","mini":"Suave",
+      "resumen":"Descanso activo, sin prisa.",
+      "items":[
+        {"id":"suave","nombre":"Caminata suave","como":"Paseo tranquilo. Si estás muy cansada, cámbialo por estiramientos suaves.",
+          "fases":{"F1":{"d":"15-20 min"},"F2":{"d":"20-25 min","nombre":"Caminata suave-moderada"},"F3":{"d":"25 min","nombre":"Caminata suave-moderada"},"F4":{"d":"25-30 min","nombre":"Caminata suave-moderada"}}}
+      ]},
+    "cardioLargo": {"nombre":"Cardio largo","tipo":"cardio","corto":"Largo","mini":"Largo",
+      "resumen":"La sesión larga de la semana.",
+      "items":[
+        {"id":"largo","como":"Caminata larga, bici o similar.",
+          "fases":{"F1":{"nombre":"Caminata suave","d":"25-30 min"},"F2":{"nombre":"Caminata moderada","d":"35-40 min"},
+                   "F3":{"nombre":"Cardio moderado","d":"45 min","como":"Mete tramos algo más intensos si el cuerpo responde bien."},
+                   "F4":{"nombre":"Actividad variada","d":"45-50 min","como":"Senderismo, bici larga o lo que más te motive."}}}
+      ]},
+    "descanso": {"nombre":"Descanso","tipo":"descanso","corto":"Descanso","mini":"Desc",
+      "resumen":"Día de descanso real.",
+      "items":[
+        {"id":"opc","fases":{"F1":{"nombre":"Paseo muy suave (opcional)","d":"10-20 min","como":"Solo si te apetece."},"F3":{"nombre":"Movilidad (opcional)","d":"10 min","como":"Estiramientos tranquilos, sin forzar."}}}
+      ]}
+  }
+}

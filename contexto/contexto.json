@@ -1,0 +1,22 @@
+{
+  "perfil": {
+    "descripcion": "Mujer, 43 años, sedentaria, con sobrepeso. Objetivo: cambio de hábitos sostenible y pérdida de peso moderada.",
+    "nivel": "sedentario"
+  },
+  "inicio": "2026-09-07",
+  "tipoSemanaInicio": "A",
+  "turnos": {
+    "A": {"1": "tarde", "2": "tarde", "3": "mañana", "4": "mañana", "5": "mañana"},
+    "B": {"1": "mañana", "2": "mañana", "3": "tarde", "4": "tarde", "5": "mañana"}
+  },
+  "horasTurno": {"mañana": "8-15 h", "tarde": "15-22 h"},
+  "viernesTarde": {"horas": "15-20 h", "fechas": ["2026-09-04"]},
+  "material": {
+    "mancuernasMinKg": 2,
+    "mancuernasMaxKg": 10,
+    "kettlebellKg": 12,
+    "gomas": true
+  },
+  "descargas": ["2026-12-21"],
+  "festivosExtra": {}
+}

@@ -291,7 +291,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     let franja = PLAN.horario[tipoSemana][dow];
     const vt = dow === 5 && viernesTarde(k);
     if(vt) franja = 'mañana';
-    const turno = vt ? '15-20 h' : (PLAN.turnos[tipoSemana][dow] || null);
+    const turno = vt ? (PLAN.viernesTardeHoras || '15-20 h') : (PLAN.turnos[tipoSemana][dow] || null);
     const items = [];
     ses.items.forEach(it => {
       let f = it.fases[fase.id];
@@ -388,7 +388,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     let notas = '';
     if(info.festivo) notas += '<p class="note fest"><b>Festivo: '+esc(info.festivo)+'.</b> Si libras todo el día, haz la sesión a la hora que mejor te venga.</p>';
     if(info.descarga) notas += '<p class="note">'+esc(PLAN.descarga.nota)+'</p>';
-    if(info.vt) notas += '<p class="note">Hoy trabajas de 15 a 20 h: haz la caminata por la mañana.</p>';
+    if(info.vt) notas += '<p class="note">Hoy trabajas de tarde ('+esc(PLAN.viernesTardeHoras || '15-20 h')+'): haz la caminata por la mañana.</p>';
     let pauta = '';
     if(info.ses.tipo === 'fuerza'){
       pauta = '<dl class="pauta"><div><dt>Series</dt><dd>'+info.series+'</dd></div><div><dt>RIR</dt><dd>'+info.rir+'</dd></div><div><dt>Duración</dt><dd>'+info.duracion+'</dd></div></dl>';
@@ -405,7 +405,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
       pauta + (info.items.length ? '<ul class="items">'+items+'</ul>' : '<p class="empty">Descanso completo. Nada que marcar hoy.</p>') + '<p class="note foco"><b>Foco de la fase:</b> '+esc(info.fase.foco)+'<br><b>Hábito:</b> '+esc(info.fase.habito)+'</p>' +
       '<button type="button" id="btn-completa" class="btn complete'+(p.completada?' is-done':'')+'">'+
         (p.completada ? '✓ Sesión completada · deshacer' : (descanso ? 'Marcar día completado' : 'Sesión completada'))+'</button>' +
-      (d.getDay()===5 && !PLAN.viernesTarde.includes(info.k) ? '<label class="vt"><input type="checkbox" id="vt"'+(info.vt?' checked':'')+'> Este viernes trabajo de tarde (15-20 h)</label>' : '');
+      (d.getDay()===5 && !PLAN.viernesTarde.includes(info.k) ? '<label class="vt"><input type="checkbox" id="vt"'+(info.vt?' checked':'')+'> Este viernes trabajo de tarde ('+esc(PLAN.viernesTardeHoras || '15-20 h')+')</label>' : '');
 
     el.querySelectorAll('input[data-id]').forEach(cb => cb.addEventListener('change', () => {
       const pr = {hechos:[...p.hechos], completada:p.completada};
