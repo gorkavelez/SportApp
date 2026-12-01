@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d6b57">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Entreno">
 <title>Agenda de entreno</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
@@ -145,6 +149,8 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .porej div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);min-width:0}
 .porej b{font-variant-numeric:tabular-nums}
 @media (max-width:520px){.tile dd{font-size:1.5rem}.tiles{gap:6px}.tile{padding:8px}}
+.backup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.backup label.btn{display:inline-block}
 .foot{font-size:.78rem;color:var(--muted);max-width:70ch}
 .empty{color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.cell,.btn,.item .box{transition:background .15s,border-color .15s}}
@@ -153,7 +159,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Agenda de entreno<small>Plan de 12 semanas desde el 7/09/2026 · semanas A y B alternas</small></h1>
+    <h1>Agenda de entreno<small id="subtitulo">Semanas A y B alternas</small></h1>
     <button class="btn" id="btn-hoy" type="button">Ir a hoy</button>
   </header>
 
@@ -193,6 +199,14 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     <div class="tablewrap"><table class="tabla" id="tabla"></table></div>
     <h3 class="sub">Veces que has hecho cada ejercicio</h3>
     <div class="porej" id="porej"></div>
+    <h3 class="sub">Copia de seguridad</h3>
+    <p class="foot" style="margin:0 0 10px">El progreso se guarda en este dispositivo. Exporta una copia de vez en cuando, o para pasarlo a otro móvil.</p>
+    <div class="backup">
+      <button class="btn" id="btn-exportar" type="button">Exportar progreso</button>
+      <label class="btn" for="importar">Importar progreso</label>
+      <input type="file" id="importar" accept="application/json,.json" hidden>
+      <span id="backup-msg" class="foot" role="status"></span>
+    </div>
   </section>
 
   <p class="foot" id="sync">Conectando con el almacenamiento…</p>
@@ -270,33 +284,26 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   const pad = n => String(n).padStart(2,'0');
   const clave = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   const desde = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y,m-1,d); };
-  const difDias = (a,b) => Math.round((a-b)/864e5);
   const sumar = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
-  const INICIO = desde(PLAN.inicio);
+  const INICIO = desde(PLAN.inicio), FIN = desde(PLAN.fin);
   const hoy = new Date(); const HOY = clave(hoy);
 
-  // ---------- motor: qué toca un día ----------
-  function viernesTarde(k){ return PLAN.viernesTarde.includes(k) || estado.viernesTarde.includes(k); }
+  // ---------- qué toca un día: lo calcula el motor (PLAN.dias) ----------
   function infoDia(d){
-    const k = clave(d), dow = d.getDay(), n = difDias(d, INICIO);
-    if(n < 0) return {k, antes:true, festivo:PLAN.festivos[k]};
-    const semana = Math.floor(n/7)+1;
-    const otro = PLAN.tipoSemanaInicio === 'A' ? 'B' : 'A';
-    const tipoSemana = semana % 2 === 1 ? PLAN.tipoSemanaInicio : otro;
-    const lunes = clave(sumar(d, -((dow+6)%7)));
-    const descarga = PLAN.descarga.lunes.includes(lunes);
-    const fase = PLAN.fases.find(f => semana >= f.desdeSemana && (f.hastaSemana == null || semana <= f.hastaSemana));
-    const sid = PLAN.plantilla[dow];
-    const ses = PLAN.sesiones[sid];
-    let franja = PLAN.horario[tipoSemana][dow];
-    const vt = dow === 5 && viernesTarde(k);
-    if(vt) franja = 'mañana';
-    const turno = vt ? (PLAN.viernesTardeHoras || '15-20 h') : (PLAN.turnos[tipoSemana][dow] || null);
+    const k = clave(d), dow = d.getDay(), dia = PLAN.dias[k];
+    if(!dia) return {k, antes:true, despues: k > PLAN.fin, festivo:PLAN.festivos[k]};
+    const semana = dia.sem, tipoSemana = dia.tipo, descarga = !!dia.descarga;
+    const fase = PLAN.fases.find(f => f.id === dia.fase);
+    const sid = dia.sesion, ses = PLAN.sesiones[sid];
+    // El viernes de tarde puede marcarlo ella desde la app: eso cambia la franja.
+    const vt = !!dia.viernesTarde || (dow === 5 && estado.viernesTarde.includes(k));
+    const franja = vt ? 'mañana' : dia.franja;
+    const turno = vt ? (PLAN.viernesTardeHoras || '15-20 h') : (dia.turno || null);
     const items = [];
     ses.items.forEach(it => {
       let f = it.fases[fase.id];
       if(!f) return;
-      if(f.par && semana % 2 === 0) f = Object.assign({}, f, f.par);
+      if(f.par && dia.par) f = Object.assign({}, f, f.par);
       const nombre = f.nombre || it.nombre, como = f.como || it.como;
       let dosis, carga = f.c || '';
       if(ses.tipo === 'fuerza') dosis = (descarga ? PLAN.descarga.series : f.s) + ' × ' + f.r;
@@ -308,7 +315,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     if(ses.tipo === 'descanso') duracion = '—';
     if(descarga && ses.tipo === 'fuerza') duracion = PLAN.descarga.duracionFuerza;
     return {k, dow, semana, tipoSemana, fase, descarga, sid, ses, franja, turno, vt, items, duracion,
-      rir: descarga ? PLAN.descarga.rir : fase.rir, series, festivo: PLAN.festivos[k]};
+      rir: descarga ? PLAN.descarga.rir : fase.rir, series, festivo: dia.festivo};
   }
 
   function progreso(k){ return estado.dias[k] || {hechos:[], completada:false}; }
@@ -374,7 +381,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     const info = infoDia(sel), d = sel, el = $('detail');
     const titulo = '<div class="dhead"><div><p class="date">'+DIAS[d.getDay()]+' '+d.getDate()+'</p><div class="datesub">'+MESES[d.getMonth()]+' '+d.getFullYear()+(info.k===HOY?' · hoy':'')+'</div></div></div>';
     if(info.antes){
-      el.innerHTML = titulo + '<p class="empty" style="margin-top:16px">El plan empieza el lunes 7 de septiembre de 2026.</p>';
+      el.innerHTML = titulo + '<p class="empty" style="margin-top:16px">'+(info.despues ? 'El plan termina el '+FIN.getDate()+' de '+MESES[FIN.getMonth()]+' de '+FIN.getFullYear()+'. Genera uno nuevo con el motor.' : 'El plan empieza el '+DIAS[INICIO.getDay()]+' '+INICIO.getDate()+' de '+MESES[INICIO.getMonth()]+' de '+INICIO.getFullYear()+'.')+'</p>';
       return;
     }
     const p = progreso(info.k);
@@ -405,7 +412,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
       pauta + (info.items.length ? '<ul class="items">'+items+'</ul>' : '<p class="empty">Descanso completo. Nada que marcar hoy.</p>') + '<p class="note foco"><b>Foco de la fase:</b> '+esc(info.fase.foco)+'<br><b>Hábito:</b> '+esc(info.fase.habito)+'</p>' +
       '<button type="button" id="btn-completa" class="btn complete'+(p.completada?' is-done':'')+'">'+
         (p.completada ? '✓ Sesión completada · deshacer' : (descanso ? 'Marcar día completado' : 'Sesión completada'))+'</button>' +
-      (d.getDay()===5 && !PLAN.viernesTarde.includes(info.k) ? '<label class="vt"><input type="checkbox" id="vt"'+(info.vt?' checked':'')+'> Este viernes trabajo de tarde ('+esc(PLAN.viernesTardeHoras || '15-20 h')+')</label>' : '');
+      (d.getDay()===5 && !PLAN.dias[info.k].viernesTarde ? '<label class="vt"><input type="checkbox" id="vt"'+(info.vt?' checked':'')+'> Este viernes trabajo de tarde ('+esc(PLAN.viernesTardeHoras || '15-20 h')+')</label>' : '');
 
     el.querySelectorAll('input[data-id]').forEach(cb => cb.addEventListener('change', () => {
       const pr = {hechos:[...p.hechos], completada:p.completada};
@@ -435,7 +442,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     const grupos = new Map(), porEj = new Map();
     let sesPlan = 0, sesHechas = 0, ejPlan = 0, ejHechos = 0;
     const fin = hoy < INICIO ? null : hoy;
-    if(fin) for(let d = new Date(INICIO); clave(d) <= HOY; d = sumar(d,1)){
+    if(fin) for(let d = new Date(INICIO); clave(d) <= HOY && d <= FIN; d = sumar(d,1)){
       const info = infoDia(d); if(info.antes) continue;
       const p = progreso(info.k);
       const hechos = info.items.filter(i => p.hechos.includes(i.id));
@@ -469,12 +476,43 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     agrupar = b.dataset.g; try{ localStorage.setItem('sportapp-agrupar', agrupar); }catch(e){} renderHistorial();
   }));
 
+  // ---------- copia de seguridad ----------
+  function msgBackup(t){ $('backup-msg').textContent = t; }
+  $('btn-exportar').addEventListener('click', () => {
+    const datos = {app:'sportapp', formato:1, exportado:new Date().toISOString(), dias:estado.dias, viernesTarde:estado.viernesTarde};
+    const blob = new Blob([JSON.stringify(datos, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'sportapp-progreso-'+HOY+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    msgBackup('Copia descargada ('+Object.keys(estado.dias).length+' días).');
+  });
+  $('importar').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = '';
+    if(!f) return;
+    try{
+      const d = JSON.parse(await f.text());
+      if(!d || d.app !== 'sportapp' || typeof d.dias !== 'object') throw new Error('formato');
+      let n = 0;
+      for(const [k, v] of Object.entries(d.dias)){
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || !Array.isArray(v.hechos)) continue;
+        guardarDia(k, {hechos: v.hechos.filter(x => typeof x === 'string'), completada: !!v.completada}); n++;
+      }
+      if(Array.isArray(d.viernesTarde)){
+        estado.viernesTarde = [...new Set([...estado.viernesTarde, ...d.viernesTarde.filter(x => typeof x === 'string')])];
+        guardarViernes();
+      }
+      render(); msgBackup('Importados '+n+' días.');
+    }catch(err){ msgBackup('Ese archivo no es una copia de SportApp. Elige el archivo que descargaste con "Exportar progreso".'); }
+  });
+
   function render(){ renderMes(); renderSemana(); renderDetalle(); renderHistorial(); }
 
   $('prev').addEventListener('click', () => { vista = new Date(vista.getFullYear(), vista.getMonth()-1, 1); renderMes(); });
   $('next').addEventListener('click', () => { vista = new Date(vista.getFullYear(), vista.getMonth()+1, 1); renderMes(); });
   $('btn-hoy').addEventListener('click', () => { sel = new Date(); vista = new Date(sel.getFullYear(), sel.getMonth(), 1); render(); });
 
+  $('subtitulo').textContent = 'Plan del '+INICIO.getDate()+'/'+(INICIO.getMonth()+1)+'/'+INICIO.getFullYear()+' al '+FIN.getDate()+'/'+(FIN.getMonth()+1)+'/'+FIN.getFullYear()+' · semanas A y B alternas';
   render();
   conectar();
 })();

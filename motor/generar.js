@@ -132,12 +132,14 @@ function validar(ctx) {
   (ctx.descargas || []).forEach(k => { if (fecha(k, 'descargas').getUTCDay() !== 1) err(`descarga ${k} debe ser lunes`); });
   ((ctx.viernesTarde && ctx.viernesTarde.fechas) || []).forEach(k => { if (fecha(k, 'viernesTarde').getUTCDay() !== 5) err(`viernesTarde ${k} debe ser viernes`); });
   Object.keys(ctx.festivosExtra || {}).forEach(k => fecha(k, 'festivosExtra'));
-  return { inicio, nivel };
+  const semanas = ctx.semanas == null ? 52 : ctx.semanas;
+  if (!(Number.isInteger(semanas) && semanas >= 1 && semanas <= 104)) err('semanas debe ser un número entero entre 1 y 104');
+  return { inicio, nivel, semanas };
 }
 
 // ---------- motor ----------
 function generar(ctx) {
-  const { inicio, nivel } = validar(ctx);
+  const { inicio, nivel, semanas: totalSemanas } = validar(ctx);
 
   let semana = 1;
   const fases = BIBLIOTECA.fases.map(f => {
@@ -171,22 +173,48 @@ function generar(ctx) {
   const festivos = Object.assign({}, festivosNacionales(y), festivosNacionales(y + 1), ctx.festivosExtra || {});
   const festivosOrdenados = Object.fromEntries(Object.keys(festivos).sort().map(k => [k, festivos[k]]));
 
+  // Calendario precalculado: un registro por día con todo lo que la app necesita.
+  const plantilla = Object.assign({}, BIBLIOTECA.plantilla, ctx.plantilla || {});
+  const descargas = new Set(ctx.descargas || []);
+  const viernesTarde = new Set((ctx.viernesTarde && ctx.viernesTarde.fechas) || []);
+  const horasVT = (ctx.viernesTarde && ctx.viernesTarde.horas) || '15-20 h';
+  const otroTipo = ctx.tipoSemanaInicio === 'A' ? 'B' : 'A';
+  const dias = {};
+  for (let n = 0; n < totalSemanas * 7; n++) {
+    const d = sumarDias(inicio, n), k = clave(d), dow = d.getUTCDay();
+    const sem = Math.floor(n / 7) + 1;
+    const tipo = sem % 2 === 1 ? ctx.tipoSemanaInicio : otroTipo;
+    const fase = fases.find(f => sem >= f.desdeSemana && (f.hastaSemana == null || sem <= f.hastaSemana));
+    const lunes = clave(sumarDias(d, -((dow + 6) % 7)));
+    const sesion = plantilla[dow];
+    const vt = dow === 5 && viernesTarde.has(k);
+    const dia = { sem, tipo, fase: fase.id, sesion, franja: vt ? 'mañana' : horario[tipo][dow] };
+    const turno = vt ? horasVT : turnos[tipo][dow];
+    if (turno) dia.turno = turno;
+    if (descargas.has(lunes)) dia.descarga = true;
+    if (vt) dia.viernesTarde = true;
+    if (festivosOrdenados[k]) dia.festivo = festivosOrdenados[k];
+    if (sem % 2 === 0 && sesiones[sesion].items.some(it => it.fases[fase.id] && it.fases[fase.id].par)) dia.par = true;
+    dias[k] = dia;
+  }
+
   return {
-    version: 3,
+    version: 4,
     generadoPor: 'motor/generar.js',
     fuente: 'Progresión 8-12 semanas',
-    perfil: ctx.perfil.descripcion || '',
     inicio: ctx.inicio,
+    fin: clave(sumarDias(inicio, totalSemanas * 7 - 1)),
     tipoSemanaInicio: ctx.tipoSemanaInicio,
     fases,
     descarga: Object.assign({ lunes: ctx.descargas || [] }, BIBLIOTECA.descarga),
     horario,
     turnos,
-    viernesTardeHoras: (ctx.viernesTarde && ctx.viernesTarde.horas) || '15-20 h',
+    viernesTardeHoras: horasVT,
     viernesTarde: (ctx.viernesTarde && ctx.viernesTarde.fechas) || [],
-    plantilla: Object.assign({}, BIBLIOTECA.plantilla, ctx.plantilla || {}),
+    plantilla,
     sesiones,
-    festivos: festivosOrdenados
+    festivos: festivosOrdenados,
+    dias
   };
 }
 
