@@ -85,12 +85,9 @@ h1 small{display:block;font-family:var(--f-body);font-weight:500;font-size:.8rem
 .weektxt b{font-family:var(--f-display);font-size:1.3rem;font-variant-numeric:tabular-nums}
 
 /* Detalle día */
-.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dhead{margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .date{font-family:var(--f-display);font-weight:700;font-size:1.9rem;line-height:1;text-transform:capitalize;margin:0}
 .datesub{color:var(--muted);font-size:.85rem;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-.chip{font-size:.75rem;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
-.chip.franja{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .note{font-size:.85rem;border-radius:10px;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line);background:var(--surface-2)}
 .note.fest{border-color:var(--festivo);color:var(--ink)}
 .note.fest b{color:var(--festivo)}
@@ -385,13 +382,6 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
       return;
     }
     const p = progreso(info.k);
-    const chips = [
-      '<span class="chip franja">'+(info.franja==='todo el día'?'Libre todo el día':'Entrena por la '+info.franja)+'</span>',
-      info.turno ? '<span class="chip">Turno '+info.turno+'</span>' : '',
-      '<span class="chip">Semana '+info.semana+' · tipo '+info.tipoSemana+'</span>',
-      '<span class="chip">'+info.fase.id+' · '+info.fase.nombre+'</span>',
-      info.descarga ? '<span class="chip">Semana de descarga</span>' : ''
-    ].join('');
     let notas = '';
     if(info.festivo) notas += '<p class="note fest"><b>Festivo: '+esc(info.festivo)+'.</b> Si libras todo el día, haz la sesión a la hora que mejor te venga.</p>';
     if(info.descarga) notas += '<p class="note">'+esc(PLAN.descarga.nota)+'</p>';
@@ -407,7 +397,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
         (it.como ? '<details><summary>Cómo hacerlo</summary><p>'+esc(it.como)+'</p></details>' : '') + '</li>';
     }).join('');
     const descanso = info.ses.tipo === 'descanso';
-    el.innerHTML = titulo + '<div class="chips">'+chips+'</div>' + notas +
+    el.innerHTML = titulo + notas +
       '<div class="sess t-'+info.ses.tipo+'"><h3>'+esc(info.ses.nombre)+'</h3><p>'+esc(info.ses.resumen)+'</p></div>' +
       pauta + (info.items.length ? '<ul class="items">'+items+'</ul>' : '<p class="empty">Descanso completo. Nada que marcar hoy.</p>') + '<p class="note foco"><b>Foco de la fase:</b> '+esc(info.fase.foco)+'<br><b>Hábito:</b> '+esc(info.fase.habito)+'</p>' +
       '<button type="button" id="btn-completa" class="btn complete'+(p.completada?' is-done':'')+'">'+
