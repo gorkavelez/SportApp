@@ -1,5 +1,7 @@
 # SportApp
 
+**👉 Abrir la app: [gorkavelez.github.io/SportApp](https://gorkavelez.github.io/SportApp/)**
+
 Agenda de entrenamiento diaria pensada para el móvil. Cada día muestra la sesión que toca (fuerza, cardio o descanso), si conviene entrenar por la mañana o por la tarde según el turno de trabajo, y los ejercicios con series, repeticiones y carga de la fase. Se marcan los ejercicios y la sesión como completados, y la sección **Historial** resume lo hecho por semana, mes, fase y ejercicio.
 
 ## Cómo funciona
@@ -55,7 +57,7 @@ Pasos (una sola vez):
 1. GitHub Pages en un repositorio **privado** necesita un plan de pago (GitHub Pro o superior). Con la cuenta gratuita hay que hacer el repositorio **público** (Settings → General → Danger Zone → Change visibility).
 2. Settings → Pages → *Build and deployment* → Source: **GitHub Actions**.
 3. Actions → *Publicar en GitHub Pages* → *Run workflow* (o sube cualquier cambio a `main`).
-4. La web queda en `https://gorkavelez.github.io/SportApp/`.
+4. La web queda en [gorkavelez.github.io/SportApp](https://gorkavelez.github.io/SportApp/).
 
 Ten en cuenta que la web de GitHub Pages es pública: cualquiera con el enlace puede ver el plan de ejercicios (no hay datos personales en él). El progreso **no** se publica: se queda en el móvil de quien la usa.
 

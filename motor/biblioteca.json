@@ -77,13 +77,13 @@
         {"id":"mov","nombre":"Movilidad","como":"Círculos de cadera y hombros, gato-camello, estiramiento de isquios y de pecho. 30-45 s cada uno.",
           "fases":{"F1":{"d":"5-10 min"},"F2":{"d":"5-10 min"},"F3":{"d":"5-10 min"},"F4":{"d":"5-10 min"}}}
       ]},
-    "caminataSuave": {"nombre":"Cardio suave","tipo":"cardio","corto":"Suave","mini":"Suave",
+    "caminataSuave": {"nombre":"Cardio suave","tipo":"cardio","corto":"Suave","mini":"CS",
       "resumen":"Descanso activo, sin prisa.",
       "items":[
         {"id":"suave","nombre":"Caminata suave","como":"Paseo tranquilo. Si estás muy cansada, cámbialo por estiramientos suaves.",
           "fases":{"F1":{"d":"15-20 min"},"F2":{"d":"20-25 min","nombre":"Caminata suave-moderada"},"F3":{"d":"25 min","nombre":"Caminata suave-moderada"},"F4":{"d":"25-30 min","nombre":"Caminata suave-moderada"}}}
       ]},
-    "cardioLargo": {"nombre":"Cardio largo","tipo":"cardio","corto":"Largo","mini":"Largo",
+    "cardioLargo": {"nombre":"Cardio largo","tipo":"cardio","corto":"Largo","mini":"CL",
       "resumen":"La sesión larga de la semana.",
       "items":[
         {"id":"largo","como":"Caminata larga, bici o similar.",
@@ -91,7 +91,7 @@
                    "F3":{"nombre":"Cardio moderado","d":"45 min","como":"Mete tramos algo más intensos si el cuerpo responde bien."},
                    "F4":{"nombre":"Actividad variada","d":"45-50 min","como":"Senderismo, bici larga o lo que más te motive."}}}
       ]},
-    "descanso": {"nombre":"Descanso","tipo":"descanso","corto":"Descanso","mini":"Desc",
+    "descanso": {"nombre":"Descanso","tipo":"descanso","corto":"Descanso","mini":"D",
       "resumen":"Día de descanso real.",
       "items":[
         {"id":"opc","fases":{"F1":{"nombre":"Paseo muy suave (opcional)","d":"10-20 min","como":"Solo si te apetece."},"F3":{"nombre":"Movilidad (opcional)","d":"10 min","como":"Estiramientos tranquilos, sin forzar."}}}
