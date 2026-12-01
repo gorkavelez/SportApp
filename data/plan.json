@@ -543,7 +543,7 @@
       "nombre": "Cardio suave",
       "tipo": "cardio",
       "corto": "Suave",
-      "mini": "Suave",
+      "mini": "CS",
       "resumen": "Descanso activo, sin prisa.",
       "items": [
         {
@@ -574,7 +574,7 @@
       "nombre": "Cardio largo",
       "tipo": "cardio",
       "corto": "Largo",
-      "mini": "Largo",
+      "mini": "CL",
       "resumen": "La sesión larga de la semana.",
       "items": [
         {
@@ -607,7 +607,7 @@
       "nombre": "Descanso",
       "tipo": "descanso",
       "corto": "Descanso",
-      "mini": "Desc",
+      "mini": "D",
       "resumen": "Día de descanso real.",
       "items": [
         {

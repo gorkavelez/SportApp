@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d6b57">
+<meta name="theme-color" content="#0a66d8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Entreno">
@@ -16,23 +16,23 @@ body{margin:0}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /* Layout: agenda de nevera hecha app. Móvil: el día primero, debajo el mes. Escritorio: mes a la izquierda, día a la derecha. */
 :root{
-  --bg:#eef2ee; --surface:#ffffff; --surface-2:#f6f8f5; --ink:#18221d; --muted:#5a6860; --line:#d9e0da;
-  --accent:#1d6b57; --accent-ink:#ffffff;
-  --fuerza:#2e7a4c; --fuerza-soft:#e2f0e6; --cardio:#a8761c; --cardio-soft:#f6ecd8; --descanso:#7f8a84; --descanso-soft:#eceeec;
-  --festivo:#b4432f; --done:#2e7a4c;
+  --bg:#f2f5f9; --surface:#ffffff; --surface-2:#f5f7fa; --ink:#1b2430; --muted:#5b6676; --line:#dde3eb;
+  --accent:#0a66d8; --accent-ink:#ffffff;
+  --fuerza:#0a5bd3; --fuerza-soft:#e4eefc; --cardio:#0d9488; --cardio-soft:#dcf3ef; --on-color:#ffffff; --descanso:#6b7686; --descanso-soft:#eceff3;
+  --festivo:#c2410c; --done:#0a66d8;
   --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#111714; --surface:#19211d; --surface-2:#1f2823; --ink:#e5ece7; --muted:#99a8a0; --line:#2b3631;
-  --accent:#5cc3a2; --accent-ink:#0d1512;
-  --fuerza:#62c08a; --fuerza-soft:#1f3328; --cardio:#e0b25a; --cardio-soft:#33291a; --descanso:#87928c; --descanso-soft:#252c28;
-  --festivo:#ec7a63; --done:#62c08a; color-scheme:dark}}
+  --bg:#0f141b; --surface:#171d26; --surface-2:#1d2530; --ink:#e6ecf3; --muted:#98a4b3; --line:#2a3441;
+  --accent:#4ea1ff; --accent-ink:#06101c;
+  --fuerza:#5b9dff; --fuerza-soft:#16273f; --cardio:#2dd4bf; --cardio-soft:#0f2e2b; --on-color:#06101c; --descanso:#8a95a5; --descanso-soft:#222a35;
+  --festivo:#fb8a5c; --done:#4ea1ff; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#111714; --surface:#19211d; --surface-2:#1f2823; --ink:#e5ece7; --muted:#99a8a0; --line:#2b3631;
-  --accent:#5cc3a2; --accent-ink:#0d1512;
-  --fuerza:#62c08a; --fuerza-soft:#1f3328; --cardio:#e0b25a; --cardio-soft:#33291a; --descanso:#87928c; --descanso-soft:#252c28;
-  --festivo:#ec7a63; --done:#62c08a; color-scheme:dark}
+  --bg:#0f141b; --surface:#171d26; --surface-2:#1d2530; --ink:#e6ecf3; --muted:#98a4b3; --line:#2a3441;
+  --accent:#4ea1ff; --accent-ink:#06101c;
+  --fuerza:#5b9dff; --fuerza-soft:#16273f; --cardio:#2dd4bf; --cardio-soft:#0f2e2b; --on-color:#06101c; --descanso:#8a95a5; --descanso-soft:#222a35;
+  --festivo:#fb8a5c; --done:#4ea1ff; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
 .wrap{max-width:1120px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
@@ -59,9 +59,12 @@ h1 small{display:block;font-family:var(--f-body);font-weight:500;font-size:.8rem
 .cell .num{font-family:var(--f-display);font-weight:600;font-size:1.05rem;line-height:1;font-variant-numeric:tabular-nums}
 .cell .sm{display:none}
 .cell .tag{font-size:.68rem;font-weight:600;line-height:1.15;border-radius:5px;padding:2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.t-fuerza .tag{background:var(--fuerza-soft);color:var(--fuerza)}
-.t-cardio .tag{background:var(--cardio-soft);color:var(--cardio)}
-.t-descanso .tag{background:var(--descanso-soft);color:var(--descanso)}
+.cell.t-fuerza{background:var(--fuerza-soft)}
+.cell.t-cardio{background:var(--cardio-soft)}
+.cell.t-descanso{background:var(--surface-2)}
+.t-fuerza .tag{background:var(--fuerza);color:var(--on-color)}
+.t-cardio .tag{background:var(--cardio);color:var(--on-color)}
+.t-descanso .tag{background:transparent;color:var(--descanso);box-shadow:inset 0 0 0 1px var(--line)}
 .cell.today{border-color:var(--accent)}
 .cell.sel{background:var(--surface);box-shadow:0 0 0 2px var(--ink) inset}
 .cell .mark{position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700}
@@ -71,6 +74,8 @@ h1 small{display:block;font-family:var(--f-body);font-weight:500;font-size:.8rem
 @media (max-width:520px){.cell .lg{display:none}.cell .sm{display:inline}.cell{min-height:54px;padding:4px}.cell .tag{font-size:.6rem;padding:1px 3px}.cell .mark{width:13px;height:13px;font-size:8px;top:3px;right:3px}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.78rem;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .codes{display:none;flex-basis:100%}
+@media (max-width:520px){.legend .codes{display:inline}}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 
 /* Resumen semana */
@@ -85,16 +90,19 @@ h1 small{display:block;font-family:var(--f-body);font-weight:500;font-size:.8rem
 .weektxt b{font-family:var(--f-display);font-size:1.3rem;font-variant-numeric:tabular-nums}
 
 /* Detalle día */
-.dhead{margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.date{font-family:var(--f-display);font-weight:700;font-size:1.9rem;line-height:1;text-transform:capitalize;margin:0}
-.datesub{color:var(--muted);font-size:.85rem;margin-top:4px}
+.dhead{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.date{font-family:var(--f-body);font-weight:600;font-size:1rem;margin:0;color:var(--muted)}
+.date::first-letter{text-transform:uppercase}
+.hoy{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
 .note{font-size:.85rem;border-radius:10px;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line);background:var(--surface-2)}
 .note.fest{border-color:var(--festivo);color:var(--ink)}
 .note.fest b{color:var(--festivo)}
-.sess{border-left:5px solid var(--descanso);padding:2px 0 2px 12px;margin-bottom:12px}
-.sess.t-fuerza{border-color:var(--fuerza)} .sess.t-cardio{border-color:var(--cardio)}
-.sess h3{font-family:var(--f-display);font-weight:700;font-size:1.5rem;margin:0;line-height:1.1}
-.sess p{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+.sess{border-radius:14px;padding:14px 16px;margin-bottom:12px;background:var(--descanso-soft);--tono:var(--descanso)}
+.sess.t-fuerza{background:var(--fuerza-soft);--tono:var(--fuerza)} .sess.t-cardio{background:var(--cardio-soft);--tono:var(--cardio)}
+.sess .kind{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--tono)}
+.sess .kind::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tono)}
+.sess h3{font-family:var(--f-display);font-weight:700;font-size:2.1rem;margin:4px 0 0;line-height:1.05;color:var(--ink)}
+.sess p{margin:6px 0 0;color:var(--ink);opacity:.75;font-size:.88rem}
 .pauta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
 .pauta div{background:var(--surface-2);border-radius:10px;padding:8px 10px}
 .pauta dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
@@ -176,6 +184,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
         <span><i style="background:var(--descanso)"></i>Descanso</span>
         <span><i style="background:var(--festivo);border-radius:50%"></i>Festivo</span>
         <span><i style="background:var(--done);border-radius:50%"></i>Completada</span>
+        <span class="codes">FA/FB fuerza · C1/C2 cardio · CS suave · CL largo · D descanso</span>
       </div>
       <div class="week" id="week"></div>
     </section>
@@ -376,7 +385,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 
   function renderDetalle(){
     const info = infoDia(sel), d = sel, el = $('detail');
-    const titulo = '<div class="dhead"><div><p class="date">'+DIAS[d.getDay()]+' '+d.getDate()+'</p><div class="datesub">'+MESES[d.getMonth()]+' '+d.getFullYear()+(info.k===HOY?' · hoy':'')+'</div></div></div>';
+    const titulo = '<div class="dhead"><p class="date">'+DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear()+'</p>'+(info.k===HOY?'<span class="hoy">Hoy</span>':'')+'</div>';
     if(info.antes){
       el.innerHTML = titulo + '<p class="empty" style="margin-top:16px">'+(info.despues ? 'El plan termina el '+FIN.getDate()+' de '+MESES[FIN.getMonth()]+' de '+FIN.getFullYear()+'. Genera uno nuevo con el motor.' : 'El plan empieza el '+DIAS[INICIO.getDay()]+' '+INICIO.getDate()+' de '+MESES[INICIO.getMonth()]+' de '+INICIO.getFullYear()+'.')+'</p>';
       return;
@@ -398,7 +407,7 @@ ul.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     }).join('');
     const descanso = info.ses.tipo === 'descanso';
     el.innerHTML = titulo + notas +
-      '<div class="sess t-'+info.ses.tipo+'"><h3>'+esc(info.ses.nombre)+'</h3><p>'+esc(info.ses.resumen)+'</p></div>' +
+      '<div class="sess t-'+info.ses.tipo+'"><span class="kind">'+({fuerza:'Fuerza',cardio:'Cardio',descanso:'Descanso'})[info.ses.tipo]+'</span><h3>'+esc(info.ses.nombre)+'</h3><p>'+esc(info.ses.resumen)+'</p></div>' +
       pauta + (info.items.length ? '<ul class="items">'+items+'</ul>' : '<p class="empty">Descanso completo. Nada que marcar hoy.</p>') + '<p class="note foco"><b>Foco de la fase:</b> '+esc(info.fase.foco)+'<br><b>Hábito:</b> '+esc(info.fase.habito)+'</p>' +
       '<button type="button" id="btn-completa" class="btn complete'+(p.completada?' is-done':'')+'">'+
         (p.completada ? '✓ Sesión completada · deshacer' : (descanso ? 'Marcar día completado' : 'Sesión completada'))+'</button>' +
