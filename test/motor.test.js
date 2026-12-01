@@ -96,3 +96,32 @@ test('errores claros en un contexto incorrecto', () => {
   assert.throws(() => generar(ctx({ descargas: ['2026-12-22'] })), /descarga/);
   assert.throws(() => generar(ctx({ turnos: { A: { 1: 'noche' }, B: {} } })), /mañana, tarde o libre/);
 });
+
+test('calendario precalculado: un registro por día con lo que toca', () => {
+  const p = generar(CONTEXTO);
+  assert.equal(Object.keys(p.dias).length, 52 * 7);
+  assert.equal(p.fin, '2027-09-05');
+  assert.deepEqual(p.dias['2026-09-07'], { sem: 1, tipo: 'A', fase: 'F1', sesion: 'fuerzaA', franja: 'mañana', turno: '15-22 h' });
+  assert.equal(p.dias['2026-10-13'].par, true, 'F3, semana par: martes de intervalos');
+  assert.equal(p.dias['2026-10-20'].par, undefined, 'F3, semana impar: sin intervalos');
+  assert.equal(p.dias['2026-10-12'].festivo, 'Fiesta Nacional');
+  assert.equal(p.dias['2026-12-24'].descarga, true);
+  assert.equal(p.dias['2026-12-24'].sesion, 'fuerzaB');
+  assert.equal(p.dias['2026-12-24'].franja, 'mañana');
+  assert.equal(p.dias['2026-12-28'].descarga, undefined);
+  assert.equal(p.dias['2026-11-02'].fase, 'F4');
+  assert.equal(p.dias['2026-09-06'], undefined, 'antes del inicio no hay plan');
+});
+
+test('viernes de tarde: entrena por la mañana y cambia el turno', () => {
+  const p = generar(ctx({ viernesTarde: { horas: '15-20 h', fechas: ['2026-12-04'] } }));
+  assert.equal(p.dias['2026-12-04'].franja, 'mañana');
+  assert.equal(p.dias['2026-12-04'].turno, '15-20 h');
+  assert.equal(p.dias['2026-12-04'].viernesTarde, true);
+  assert.equal(p.dias['2026-12-11'].franja, 'tarde');
+});
+
+test('semanas configurable', () => {
+  assert.equal(Object.keys(generar(ctx({ semanas: 12 })).dias).length, 84);
+  assert.throws(() => generar(ctx({ semanas: 0 })), /semanas/);
+});

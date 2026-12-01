@@ -1,0 +1,20 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pruebas del motor
+        run: npm test
+      - name: data/plan.json está al día con el contexto
+        run: |
+          npm run -s generar
+          git diff --exit-code data/plan.json || { echo "::error::data/plan.json no coincide con lo que genera el motor. Ejecuta 'npm run generar' y sube el resultado."; exit 1; }

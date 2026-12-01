@@ -1,9 +1,9 @@
 {
-  "version": 3,
+  "version": 4,
   "generadoPor": "motor/generar.js",
   "fuente": "Progresión 8-12 semanas",
-  "perfil": "Mujer, 43 años, sedentaria, con sobrepeso. Objetivo: cambio de hábitos sostenible y pérdida de peso moderada.",
   "inicio": "2026-09-07",
+  "fin": "2027-09-05",
   "tipoSemanaInicio": "A",
   "fases": [
     {
@@ -649,5 +649,2834 @@
     "2027-12-06": "Día de la Constitución",
     "2027-12-08": "Inmaculada Concepción",
     "2027-12-25": "Navidad"
+  },
+  "dias": {
+    "2026-09-07": {
+      "sem": 1,
+      "tipo": "A",
+      "fase": "F1",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-09-08": {
+      "sem": 1,
+      "tipo": "A",
+      "fase": "F1",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-09-09": {
+      "sem": 1,
+      "tipo": "A",
+      "fase": "F1",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-10": {
+      "sem": 1,
+      "tipo": "A",
+      "fase": "F1",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-11": {
+      "sem": 1,
+      "tipo": "A",
+      "fase": "F1",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-12": {
+      "sem": 1,
+      "tipo": "A",
+      "fase": "F1",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-09-13": {
+      "sem": 1,
+      "tipo": "A",
+      "fase": "F1",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-09-14": {
+      "sem": 2,
+      "tipo": "B",
+      "fase": "F1",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-15": {
+      "sem": 2,
+      "tipo": "B",
+      "fase": "F1",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-16": {
+      "sem": 2,
+      "tipo": "B",
+      "fase": "F1",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-09-17": {
+      "sem": 2,
+      "tipo": "B",
+      "fase": "F1",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-09-18": {
+      "sem": 2,
+      "tipo": "B",
+      "fase": "F1",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-19": {
+      "sem": 2,
+      "tipo": "B",
+      "fase": "F1",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-09-20": {
+      "sem": 2,
+      "tipo": "B",
+      "fase": "F1",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-09-21": {
+      "sem": 3,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-09-22": {
+      "sem": 3,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-09-23": {
+      "sem": 3,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-24": {
+      "sem": 3,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-25": {
+      "sem": 3,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-26": {
+      "sem": 3,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-09-27": {
+      "sem": 3,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-09-28": {
+      "sem": 4,
+      "tipo": "B",
+      "fase": "F2",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-29": {
+      "sem": 4,
+      "tipo": "B",
+      "fase": "F2",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-09-30": {
+      "sem": 4,
+      "tipo": "B",
+      "fase": "F2",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-01": {
+      "sem": 4,
+      "tipo": "B",
+      "fase": "F2",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-02": {
+      "sem": 4,
+      "tipo": "B",
+      "fase": "F2",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-03": {
+      "sem": 4,
+      "tipo": "B",
+      "fase": "F2",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-10-04": {
+      "sem": 4,
+      "tipo": "B",
+      "fase": "F2",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-10-05": {
+      "sem": 5,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-06": {
+      "sem": 5,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-07": {
+      "sem": 5,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-08": {
+      "sem": 5,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-09": {
+      "sem": 5,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-10": {
+      "sem": 5,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-10-11": {
+      "sem": 5,
+      "tipo": "A",
+      "fase": "F2",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-10-12": {
+      "sem": 6,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h",
+      "festivo": "Fiesta Nacional"
+    },
+    "2026-10-13": {
+      "sem": 6,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h",
+      "par": true
+    },
+    "2026-10-14": {
+      "sem": 6,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-15": {
+      "sem": 6,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-16": {
+      "sem": 6,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-17": {
+      "sem": 6,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-10-18": {
+      "sem": 6,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-10-19": {
+      "sem": 7,
+      "tipo": "A",
+      "fase": "F3",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-20": {
+      "sem": 7,
+      "tipo": "A",
+      "fase": "F3",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-21": {
+      "sem": 7,
+      "tipo": "A",
+      "fase": "F3",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-22": {
+      "sem": 7,
+      "tipo": "A",
+      "fase": "F3",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-23": {
+      "sem": 7,
+      "tipo": "A",
+      "fase": "F3",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-24": {
+      "sem": 7,
+      "tipo": "A",
+      "fase": "F3",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-10-25": {
+      "sem": 7,
+      "tipo": "A",
+      "fase": "F3",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-10-26": {
+      "sem": 8,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-27": {
+      "sem": 8,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h",
+      "par": true
+    },
+    "2026-10-28": {
+      "sem": 8,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-29": {
+      "sem": 8,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-10-30": {
+      "sem": 8,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-10-31": {
+      "sem": 8,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-11-01": {
+      "sem": 8,
+      "tipo": "B",
+      "fase": "F3",
+      "sesion": "descanso",
+      "franja": "todo el día",
+      "festivo": "Todos los Santos"
+    },
+    "2026-11-02": {
+      "sem": 9,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-11-03": {
+      "sem": 9,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-11-04": {
+      "sem": 9,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-05": {
+      "sem": 9,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-06": {
+      "sem": 9,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-07": {
+      "sem": 9,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-11-08": {
+      "sem": 9,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-11-09": {
+      "sem": 10,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-10": {
+      "sem": 10,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-11": {
+      "sem": 10,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-11-12": {
+      "sem": 10,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-11-13": {
+      "sem": 10,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-14": {
+      "sem": 10,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-11-15": {
+      "sem": 10,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-11-16": {
+      "sem": 11,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-11-17": {
+      "sem": 11,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-11-18": {
+      "sem": 11,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-19": {
+      "sem": 11,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-20": {
+      "sem": 11,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-21": {
+      "sem": 11,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-11-22": {
+      "sem": 11,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-11-23": {
+      "sem": 12,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-24": {
+      "sem": 12,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-25": {
+      "sem": 12,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-11-26": {
+      "sem": 12,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-11-27": {
+      "sem": 12,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-11-28": {
+      "sem": 12,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-11-29": {
+      "sem": 12,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-11-30": {
+      "sem": 13,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-12-01": {
+      "sem": 13,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-12-02": {
+      "sem": 13,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-12-03": {
+      "sem": 13,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-12-04": {
+      "sem": 13,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-12-05": {
+      "sem": 13,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-12-06": {
+      "sem": 13,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día",
+      "festivo": "Día de la Constitución"
+    },
+    "2026-12-07": {
+      "sem": 14,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-12-08": {
+      "sem": 14,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h",
+      "festivo": "Inmaculada Concepción"
+    },
+    "2026-12-09": {
+      "sem": 14,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-12-10": {
+      "sem": 14,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-12-11": {
+      "sem": 14,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-12-12": {
+      "sem": 14,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-12-13": {
+      "sem": 14,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-12-14": {
+      "sem": 15,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-12-15": {
+      "sem": 15,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-12-16": {
+      "sem": 15,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-12-17": {
+      "sem": 15,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-12-18": {
+      "sem": 15,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-12-19": {
+      "sem": 15,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2026-12-20": {
+      "sem": 15,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2026-12-21": {
+      "sem": 16,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h",
+      "descarga": true
+    },
+    "2026-12-22": {
+      "sem": 16,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h",
+      "descarga": true
+    },
+    "2026-12-23": {
+      "sem": 16,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h",
+      "descarga": true
+    },
+    "2026-12-24": {
+      "sem": 16,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h",
+      "descarga": true
+    },
+    "2026-12-25": {
+      "sem": 16,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h",
+      "descarga": true,
+      "festivo": "Navidad"
+    },
+    "2026-12-26": {
+      "sem": 16,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día",
+      "descarga": true
+    },
+    "2026-12-27": {
+      "sem": 16,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día",
+      "descarga": true
+    },
+    "2026-12-28": {
+      "sem": 17,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-12-29": {
+      "sem": 17,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2026-12-30": {
+      "sem": 17,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2026-12-31": {
+      "sem": 17,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-01": {
+      "sem": 17,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h",
+      "festivo": "Año Nuevo"
+    },
+    "2027-01-02": {
+      "sem": 17,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-01-03": {
+      "sem": 17,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-01-04": {
+      "sem": 18,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-05": {
+      "sem": 18,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-06": {
+      "sem": 18,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h",
+      "festivo": "Reyes"
+    },
+    "2027-01-07": {
+      "sem": 18,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-01-08": {
+      "sem": 18,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-09": {
+      "sem": 18,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-01-10": {
+      "sem": 18,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-01-11": {
+      "sem": 19,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-01-12": {
+      "sem": 19,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-01-13": {
+      "sem": 19,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-14": {
+      "sem": 19,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-15": {
+      "sem": 19,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-16": {
+      "sem": 19,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-01-17": {
+      "sem": 19,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-01-18": {
+      "sem": 20,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-19": {
+      "sem": 20,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-20": {
+      "sem": 20,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-01-21": {
+      "sem": 20,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-01-22": {
+      "sem": 20,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-23": {
+      "sem": 20,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-01-24": {
+      "sem": 20,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-01-25": {
+      "sem": 21,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-01-26": {
+      "sem": 21,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-01-27": {
+      "sem": 21,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-28": {
+      "sem": 21,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-29": {
+      "sem": 21,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-01-30": {
+      "sem": 21,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-01-31": {
+      "sem": 21,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-02-01": {
+      "sem": 22,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-02": {
+      "sem": 22,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-03": {
+      "sem": 22,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-02-04": {
+      "sem": 22,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-02-05": {
+      "sem": 22,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-06": {
+      "sem": 22,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-02-07": {
+      "sem": 22,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-02-08": {
+      "sem": 23,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-02-09": {
+      "sem": 23,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-02-10": {
+      "sem": 23,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-11": {
+      "sem": 23,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-12": {
+      "sem": 23,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-13": {
+      "sem": 23,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-02-14": {
+      "sem": 23,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-02-15": {
+      "sem": 24,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-16": {
+      "sem": 24,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-17": {
+      "sem": 24,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-02-18": {
+      "sem": 24,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-02-19": {
+      "sem": 24,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-20": {
+      "sem": 24,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-02-21": {
+      "sem": 24,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-02-22": {
+      "sem": 25,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-02-23": {
+      "sem": 25,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-02-24": {
+      "sem": 25,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-25": {
+      "sem": 25,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-26": {
+      "sem": 25,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-02-27": {
+      "sem": 25,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-02-28": {
+      "sem": 25,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-03-01": {
+      "sem": 26,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-02": {
+      "sem": 26,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-03": {
+      "sem": 26,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-03-04": {
+      "sem": 26,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-03-05": {
+      "sem": 26,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-06": {
+      "sem": 26,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-03-07": {
+      "sem": 26,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-03-08": {
+      "sem": 27,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-03-09": {
+      "sem": 27,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-03-10": {
+      "sem": 27,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-11": {
+      "sem": 27,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-12": {
+      "sem": 27,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-13": {
+      "sem": 27,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-03-14": {
+      "sem": 27,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-03-15": {
+      "sem": 28,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-16": {
+      "sem": 28,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-17": {
+      "sem": 28,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-03-18": {
+      "sem": 28,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-03-19": {
+      "sem": 28,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-20": {
+      "sem": 28,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-03-21": {
+      "sem": 28,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-03-22": {
+      "sem": 29,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-03-23": {
+      "sem": 29,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-03-24": {
+      "sem": 29,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-25": {
+      "sem": 29,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-26": {
+      "sem": 29,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h",
+      "festivo": "Viernes Santo"
+    },
+    "2027-03-27": {
+      "sem": 29,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-03-28": {
+      "sem": 29,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-03-29": {
+      "sem": 30,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-30": {
+      "sem": 30,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-03-31": {
+      "sem": 30,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-01": {
+      "sem": 30,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-02": {
+      "sem": 30,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-03": {
+      "sem": 30,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-04-04": {
+      "sem": 30,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-04-05": {
+      "sem": 31,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-06": {
+      "sem": 31,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-07": {
+      "sem": 31,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-08": {
+      "sem": 31,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-09": {
+      "sem": 31,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-10": {
+      "sem": 31,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-04-11": {
+      "sem": 31,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-04-12": {
+      "sem": 32,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-13": {
+      "sem": 32,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-14": {
+      "sem": 32,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-15": {
+      "sem": 32,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-16": {
+      "sem": 32,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-17": {
+      "sem": 32,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-04-18": {
+      "sem": 32,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-04-19": {
+      "sem": 33,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-20": {
+      "sem": 33,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-21": {
+      "sem": 33,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-22": {
+      "sem": 33,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-23": {
+      "sem": 33,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-24": {
+      "sem": 33,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-04-25": {
+      "sem": 33,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-04-26": {
+      "sem": 34,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-27": {
+      "sem": 34,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-04-28": {
+      "sem": 34,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-29": {
+      "sem": 34,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-04-30": {
+      "sem": 34,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-01": {
+      "sem": 34,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día",
+      "festivo": "Fiesta del Trabajo"
+    },
+    "2027-05-02": {
+      "sem": 34,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-05-03": {
+      "sem": 35,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-05-04": {
+      "sem": 35,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-05-05": {
+      "sem": 35,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-06": {
+      "sem": 35,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-07": {
+      "sem": 35,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-08": {
+      "sem": 35,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-05-09": {
+      "sem": 35,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-05-10": {
+      "sem": 36,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-11": {
+      "sem": 36,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-12": {
+      "sem": 36,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-05-13": {
+      "sem": 36,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-05-14": {
+      "sem": 36,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-15": {
+      "sem": 36,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-05-16": {
+      "sem": 36,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-05-17": {
+      "sem": 37,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-05-18": {
+      "sem": 37,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-05-19": {
+      "sem": 37,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-20": {
+      "sem": 37,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-21": {
+      "sem": 37,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-22": {
+      "sem": 37,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-05-23": {
+      "sem": 37,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-05-24": {
+      "sem": 38,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-25": {
+      "sem": 38,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-26": {
+      "sem": 38,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-05-27": {
+      "sem": 38,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-05-28": {
+      "sem": 38,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-05-29": {
+      "sem": 38,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-05-30": {
+      "sem": 38,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-05-31": {
+      "sem": 39,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-01": {
+      "sem": 39,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-02": {
+      "sem": 39,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-03": {
+      "sem": 39,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-04": {
+      "sem": 39,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-05": {
+      "sem": 39,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-06-06": {
+      "sem": 39,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-06-07": {
+      "sem": 40,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-08": {
+      "sem": 40,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-09": {
+      "sem": 40,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-10": {
+      "sem": 40,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-11": {
+      "sem": 40,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-12": {
+      "sem": 40,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-06-13": {
+      "sem": 40,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-06-14": {
+      "sem": 41,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-15": {
+      "sem": 41,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-16": {
+      "sem": 41,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-17": {
+      "sem": 41,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-18": {
+      "sem": 41,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-19": {
+      "sem": 41,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-06-20": {
+      "sem": 41,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-06-21": {
+      "sem": 42,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-22": {
+      "sem": 42,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-23": {
+      "sem": 42,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-24": {
+      "sem": 42,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-25": {
+      "sem": 42,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-06-26": {
+      "sem": 42,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-06-27": {
+      "sem": 42,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-06-28": {
+      "sem": 43,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-29": {
+      "sem": 43,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-06-30": {
+      "sem": 43,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-01": {
+      "sem": 43,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-02": {
+      "sem": 43,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-03": {
+      "sem": 43,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-07-04": {
+      "sem": 43,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-07-05": {
+      "sem": 44,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-06": {
+      "sem": 44,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-07": {
+      "sem": 44,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-07-08": {
+      "sem": 44,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-07-09": {
+      "sem": 44,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-10": {
+      "sem": 44,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-07-11": {
+      "sem": 44,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-07-12": {
+      "sem": 45,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-07-13": {
+      "sem": 45,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-07-14": {
+      "sem": 45,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-15": {
+      "sem": 45,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-16": {
+      "sem": 45,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-17": {
+      "sem": 45,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-07-18": {
+      "sem": 45,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-07-19": {
+      "sem": 46,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-20": {
+      "sem": 46,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-21": {
+      "sem": 46,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-07-22": {
+      "sem": 46,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-07-23": {
+      "sem": 46,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-24": {
+      "sem": 46,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-07-25": {
+      "sem": 46,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-07-26": {
+      "sem": 47,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-07-27": {
+      "sem": 47,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-07-28": {
+      "sem": 47,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-29": {
+      "sem": 47,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-30": {
+      "sem": 47,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-07-31": {
+      "sem": 47,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-08-01": {
+      "sem": 47,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-08-02": {
+      "sem": 48,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-03": {
+      "sem": 48,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-04": {
+      "sem": 48,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-08-05": {
+      "sem": 48,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-08-06": {
+      "sem": 48,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-07": {
+      "sem": 48,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-08-08": {
+      "sem": 48,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-08-09": {
+      "sem": 49,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-08-10": {
+      "sem": 49,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-08-11": {
+      "sem": 49,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-12": {
+      "sem": 49,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-13": {
+      "sem": 49,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-14": {
+      "sem": 49,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-08-15": {
+      "sem": 49,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día",
+      "festivo": "Asunción de la Virgen"
+    },
+    "2027-08-16": {
+      "sem": 50,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-17": {
+      "sem": 50,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-18": {
+      "sem": 50,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-08-19": {
+      "sem": 50,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-08-20": {
+      "sem": 50,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-21": {
+      "sem": 50,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-08-22": {
+      "sem": 50,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-08-23": {
+      "sem": 51,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-08-24": {
+      "sem": 51,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-08-25": {
+      "sem": 51,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-26": {
+      "sem": 51,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-27": {
+      "sem": 51,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-28": {
+      "sem": 51,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-08-29": {
+      "sem": 51,
+      "tipo": "A",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    },
+    "2027-08-30": {
+      "sem": 52,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaA",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-08-31": {
+      "sem": 52,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio1",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-09-01": {
+      "sem": 52,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardio2",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-09-02": {
+      "sem": 52,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "fuerzaB",
+      "franja": "mañana",
+      "turno": "15-22 h"
+    },
+    "2027-09-03": {
+      "sem": 52,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "caminataSuave",
+      "franja": "tarde",
+      "turno": "8-15 h"
+    },
+    "2027-09-04": {
+      "sem": 52,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "cardioLargo",
+      "franja": "todo el día"
+    },
+    "2027-09-05": {
+      "sem": 52,
+      "tipo": "B",
+      "fase": "F4",
+      "sesion": "descanso",
+      "franja": "todo el día"
+    }
   }
 }
