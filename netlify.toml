@@ -1,0 +1,4 @@
+# Netlify: la app es estática (index.html + data/plan.json), no hace falta compilar nada.
+[build]
+  publish = "."
+  command = ""
